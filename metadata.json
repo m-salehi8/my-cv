@@ -1,6 +1,6 @@
 {
-  "name": "محمدرضا صالحی | توسعه‌دهنده بک‌اند و مهندس پایتون — Mohammadreza Salehi",
-  "description": "وب‌سایت و رزومه رسمی محمدرضا صالحی: برنامه‌نویس پایتون، توسعه‌دهنده ارشد بک‌اند، متخصص FastAPI، جنگو، داکر، میکروسرویس، خزش خودکار وب و خطوط داده هوش مصنوعی.",
+  "name": "محمدرضا صالحی | مهندس ارشد بک‌اند — Mohammad Reza Salehi",
+  "description": "وب‌سایت و رزومه رسمی محمدرضا صالحی: مهندس بک‌اند و طراح سیستم، متخصص پایتون، جنگو، FastAPI، LangChain و LangGraph.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

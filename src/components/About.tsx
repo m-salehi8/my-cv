@@ -61,7 +61,7 @@ export default function About({ lang }: AboutProps) {
                     alt={
                       lang === "fa"
                         ? "محمدرضا صالحی — توسعه‌دهنده بک‌اند پایتون و مهندس نرم‌افزار"
-                        : "Mohammadreza Salehi — Python Backend Developer"
+                        : "Mohammad Reza Salehi — Senior Backend Engineer"
                     }
                     width="760"
                     height="815"

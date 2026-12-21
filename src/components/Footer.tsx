@@ -106,8 +106,8 @@ export default function Footer({ lang, onOpenCvModal }: FooterProps) {
           <SectionItem className="lg:col-span-7 space-y-6">
             <p className="text-slate-300 text-base sm:text-lg font-normal leading-relaxed">
               {lang === "fa"
-                ? "آماده همکاری در موقعیت‌های توسعه بک‌اند (Senior / Lead)، طراحی خطوط لوله داده و مایکروسرویس‌های توزیع‌شده با کارایی بالا در سراسر جهان یا استانبول."
-                : "Open to backend engineering roles, data pipelines and AI-driven workflow infrastructure. Reach out directly or send a message below."}
+                ? "مهندس ارشد بک‌اند و طراح سیستم در تهران. برای گفتگو درباره ایجنت‌های هوش مصنوعی و پلتفرم‌های بک‌اند پیام بگذارید."
+                : "Senior backend engineer and system designer in Tehran. Reach out about AI agent systems and backend platforms, or send a message below."}
             </p>
 
             <p className="flex items-center gap-2.5 font-mono text-xs font-semibold text-emerald-300">
@@ -295,8 +295,8 @@ export default function Footer({ lang, onOpenCvModal }: FooterProps) {
         {/* Bottom Bar */}
         <div className="mt-20 pt-8 border-t border-white/10 font-mono text-xs text-slate-500">
           {lang === "fa"
-            ? "© ۲۰۲۶ محمدرضا صالحی (محمد صالحی) — برنامه‌نویس پایتون و توسعه‌دهنده بک‌اند"
-            : "© 2026 Mohammadreza Salehi (Mohammad Salehi) — Python backend developer"}
+            ? "© ۲۰۲۶ محمدرضا صالحی (محمد صالحی) — مهندس ارشد بک‌اند و طراح سیستم"
+            : "© 2026 Mohammad Reza Salehi — Senior Backend Engineer, AI Agents & System Design"}
         </div>
       </div>
     </footer>

@@ -13,9 +13,9 @@ export const SEO: Record<
   { title: string; description: string; keywords: string; path: string; locale: string; imageAlt: string }
 > = {
   fa: {
-    title: "محمدرضا صالحی (محمد صالحی) | برنامه‌نویس پایتون و توسعه‌دهنده بک‌اند",
+    title: "محمدرضا صالحی (محمد صالحی) | مهندس ارشد بک‌اند — ایجنت‌های هوش مصنوعی و طراحی سیستم",
     description:
-      "وب‌سایت رسمی محمدرضا صالحی (محمد صالحی)، برنامه‌نویس پایتون و توسعه‌دهنده بک‌اند با ۵ سال تجربه در FastAPI، جنگو، میکروسرویس، خزش وب و خطوط داده هوش مصنوعی. رزومه و راه‌های تماس.",
+      "وب‌سایت رسمی محمدرضا صالحی (محمد صالحی)، مهندس بک‌اند و طراح سیستم با بیش از ۵ سال تجربه در پایتون، جنگو، FastAPI، LangChain و LangGraph. رزومه و راه‌های تماس.",
     keywords: [
       ...NAME_VARIANTS.fa,
       "محمدرضا صالحی برنامه نویس",
@@ -28,12 +28,12 @@ export const SEO: Record<
     ].join("، "),
     path: "/",
     locale: "fa_IR",
-    imageAlt: "محمدرضا صالحی (محمد صالحی)، برنامه‌نویس پایتون و توسعه‌دهنده بک‌اند",
+    imageAlt: "محمدرضا صالحی (محمد صالحی)، مهندس ارشد بک‌اند و طراح سیستم",
   },
   en: {
-    title: "Mohammadreza Salehi (Mohammad Salehi) — Python Backend Developer",
+    title: "Mohammad Reza Salehi — Senior Backend Engineer, AI Agents & System Design",
     description:
-      "Official site of Mohammadreza Salehi (Mohammad Salehi), a Python backend developer with 5 years of experience in FastAPI, Django, microservices, web scraping and AI data pipelines. CV and contact.",
+      "Official site of Mohammad Reza Salehi, a senior backend engineer and system designer with 5+ years of experience in Python, Django, FastAPI, LangChain and LangGraph. CV and contact.",
     keywords: [
       ...NAME_VARIANTS.en,
       "Mohammad Salehi developer",
@@ -43,7 +43,7 @@ export const SEO: Record<
     ].join(", "),
     path: "/en/",
     locale: "en_US",
-    imageAlt: "Mohammadreza Salehi (Mohammad Salehi), Python backend developer",
+    imageAlt: "Mohammad Reza Salehi, senior backend engineer and system designer",
   },
 };
 

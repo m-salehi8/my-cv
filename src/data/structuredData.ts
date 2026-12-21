@@ -22,10 +22,10 @@ export function buildJsonLd(lang: Lang) {
         ),
         givenName: lang === "fa" ? "محمدرضا" : "Mohammadreza",
         familyName: lang === "fa" ? "صالحی" : "Salehi",
-        jobTitle: lang === "fa" ? ["برنامه‌نویس پایتون", "توسعه‌دهنده بک‌اند"] : ["Python Developer", "Backend Developer"],
+        jobTitle: lang === "fa" ? ["مهندس ارشد بک‌اند", "طراح سیستم"] : ["Senior Backend Engineer", "System Designer"],
         hasOccupation: {
           "@type": "Occupation",
-          name: lang === "fa" ? "برنامه‌نویس و توسعه‌دهنده بک‌اند" : "Software Developer (Backend)",
+          name: lang === "fa" ? "مهندس بک‌اند و طراح سیستم" : "Senior Backend Engineer",
           occupationalCategory: "15-1252.00",
         },
         description: lang === "fa" ? PROFILE.faSummary : PROFILE.summary,
@@ -33,9 +33,9 @@ export function buildJsonLd(lang: Lang) {
         url: SITE_URL + "/",
         email: `mailto:${PROFILE.email}`,
         telephone: PROFILE.phoneHref.replace("tel:", ""),
-        address: { "@type": "PostalAddress", addressLocality: "Istanbul", addressCountry: "TR" },
+        address: { "@type": "PostalAddress", addressLocality: "Tehran", addressCountry: "IR" },
         sameAs: SOCIALS.map((s) => s.href),
-        worksFor: EXPERIENCE.filter((e) => e.period === "Present").map((e) => ({
+        worksFor: EXPERIENCE.filter((e) => e.period.includes("Present")).map((e) => ({
           "@type": "Organization",
           name: e.company,
         })),

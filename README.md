@@ -139,6 +139,6 @@ npm run preview
 
 ## 📬 تماس و ارتباط (Contact)
 
-- **ایمیل:** `mamadreza8138@gmail.com`
-- **لینکدین:** [Mohammadreza Salehi](https://linkedin.com/in/mohammadreza-salehi)
-- **گیت‌هاب:** [github.com/mamadreza8138](https://github.com/mamadreza8138)
+- **ایمیل:** `dev.salehi8@gmail.com`
+- **لینکدین:** [Mohammad Reza Salehi](https://www.linkedin.com/in/mohammad-reza-salehi7)
+- **گیت‌هاب:** [github.com/m-salehi8](https://github.com/m-salehi8)

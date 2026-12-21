@@ -50,13 +50,13 @@ export default function Experience({ lang }: ExperienceProps) {
 
           {EXPERIENCE.map((exp, idx) => (
             <SectionItem key={exp.testid} className="relative group" data-testid={exp.testid}>
-              <TimelineNode isRtl={isRtl} current={exp.period === "Present"} />
+              <TimelineNode isRtl={isRtl} current={exp.period.includes("Present")} />
 
               <SpotlightCard className="p-5 sm:p-8">
                 <div className="flex items-center gap-2 pb-3 font-mono text-[11px] text-slate-500" dir="ltr">
                   <GitCommitHorizontal className="w-3.5 h-3.5 text-emerald-500/70" aria-hidden="true" />
                   <span className="text-amber-300/80">{COMMIT_IDS[idx % COMMIT_IDS.length]}</span>
-                  {exp.period === "Present" && (
+                  {exp.period.includes("Present") && (
                     <span className="rounded border border-emerald-500/30 bg-emerald-500/10 px-1.5 py-px text-emerald-300">
                       HEAD → main
                     </span>

@@ -30,8 +30,8 @@ export default function Projects({ lang }: ProjectsProps) {
           route="/projects"
           meta={
             lang === "fa"
-              ? `${PROJECTS.length} پروژه · شامل ۲ محصول شخصی`
-              : `${PROJECTS.length} projects · incl. 2 own products`
+              ? `${PROJECTS.length} پروژه · شامل ۲ محصول مستقل`
+              : `${PROJECTS.length} projects · incl. 2 independent products`
           }
           title={lang === "fa" ? "پروژه‌های کلیدی و معماری‌های توسعه‌یافته" : "Featured engineering projects"}
           testid="projects-heading"
@@ -240,7 +240,15 @@ export default function Projects({ lang }: ProjectsProps) {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-4 py-2 font-mono text-xs font-bold text-slate-950 hover:bg-emerald-400 transition-colors shadow-md shadow-emerald-500/20"
                   >
-                    <span>{lang === "fa" ? "مشاهده آنلاین وب‌سایت" : "Visit Live Platform"}</span>
+                    <span>
+                      {activeProjectModal.url.includes("github.com")
+                        ? lang === "fa"
+                          ? "مشاهده در گیت‌هاب"
+                          : "View on GitHub"
+                        : lang === "fa"
+                          ? "مشاهده آنلاین وب‌سایت"
+                          : "Visit Live Platform"}
+                    </span>
                     <ExternalLink className="w-4 h-4" />
                   </a>
                 ) : (
@@ -252,8 +260,8 @@ export default function Projects({ lang }: ProjectsProps) {
                           ? "محصول شخصی — در دسترس برای دموی زنده"
                           : "My own product — live demo available on request"
                         : lang === "fa"
-                          ? "معماری در محیط پروداکشن فعال است"
-                          : "Enterprise internal deployment"}
+                          ? "جزئیات این پروژه در رزومه آمده است"
+                          : "Details for this project are listed on the CV"}
                     </span>
                   </span>
                 )}
