@@ -20,7 +20,7 @@ export default function Experience({ lang }: ExperienceProps) {
   useElementProgress(containerRef, 0.65, 0.75);
 
   return (
-    <SectionContainer id="experience" dataTestId="experience-section" className="py-24 sm:py-32 relative">
+    <SectionContainer id="experience" dataTestId="experience-section" className="py-20 sm:py-28 relative">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
           route="/experience"
@@ -34,7 +34,7 @@ export default function Experience({ lang }: ExperienceProps) {
           ref={containerRef}
           className={`relative ${
             isRtl ? "mr-2 sm:mr-8 pr-6 sm:pr-12" : "ml-2 sm:ml-8 pl-6 sm:pl-12"
-          } space-y-8 sm:space-y-14`}
+          } space-y-7 sm:space-y-12`}
         >
           <div
             aria-hidden="true"
@@ -52,46 +52,48 @@ export default function Experience({ lang }: ExperienceProps) {
             <SectionItem key={exp.testid} className="relative group" data-testid={exp.testid}>
               <TimelineNode isRtl={isRtl} current={exp.period.includes("Present")} />
 
-              <SpotlightCard className="p-5 sm:p-8">
-                <div className="flex items-center gap-2 pb-3 font-mono text-[11px] text-slate-500" dir="ltr">
-                  <GitCommitHorizontal className="w-3.5 h-3.5 text-emerald-500/70" aria-hidden="true" />
-                  <span className="text-amber-300/80">{COMMIT_IDS[idx % COMMIT_IDS.length]}</span>
-                  {exp.period.includes("Present") && (
-                    <span className="rounded border border-emerald-500/30 bg-emerald-500/10 px-1.5 py-px text-emerald-300">
-                      HEAD → main
-                    </span>
-                  )}
+              <SpotlightCard className="p-5 sm:p-7">
+                <div className="flex items-center gap-2 pb-3 font-mono text-[11px] text-slate-400">
+                  <span className="inline-flex items-center gap-2" dir="ltr">
+                    <GitCommitHorizontal className="w-3.5 h-3.5 text-emerald-500/80" aria-hidden="true" />
+                    <span className="text-amber-200/90">{COMMIT_IDS[idx % COMMIT_IDS.length]}</span>
+                    {exp.period.includes("Present") && (
+                      <span className="rounded border border-emerald-500/30 bg-emerald-500/10 px-1.5 py-px text-emerald-300">
+                        HEAD → main
+                      </span>
+                    )}
+                  </span>
                 </div>
 
-                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 pb-4">
+                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 pb-4">
                   <div>
                     <h3 className="font-display font-bold text-xl sm:text-2xl text-white tracking-tight">{exp.company}</h3>
-                    <div className="text-emerald-400 font-mono text-xs sm:text-sm mt-1">{exp.role}</div>
+                    <div className="text-emerald-300 font-mono text-xs sm:text-sm mt-1">{exp.role}</div>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-2 sm:gap-3 font-mono text-[11px] sm:text-xs text-slate-400">
-                    <span className="bg-white/5 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md border border-white/5">{exp.period}</span>
-                    <span className="flex items-center gap-1 text-slate-400">
-                      <MapPin className="w-3 sm:w-3.5 h-3 sm:h-3.5 text-slate-500" aria-hidden="true" />
-                      <span>{exp.location}</span>
+                  <div className="flex flex-wrap items-center gap-2 sm:gap-3 font-mono text-[11px] sm:text-xs text-slate-300">
+                    <span className="bg-white/6 px-2.5 py-1 rounded-md border border-white/8" dir="ltr">{exp.period}</span>
+                    <span className="flex items-center gap-1 text-slate-300">
+                      <MapPin className="w-3 sm:w-3.5 h-3 sm:h-3.5 text-slate-400" aria-hidden="true" />
+                      <span dir="ltr">{exp.location}</span>
                     </span>
                   </div>
                 </div>
 
-                <ul className="mt-4 space-y-3 font-normal text-slate-300 text-sm sm:text-base leading-relaxed">
+                <ul className="mt-3 space-y-3 font-normal text-slate-200 text-sm sm:text-[15px] leading-7">
                   {(lang === "fa" && exp.pointsFa ? exp.pointsFa : exp.points).map((pt, pIdx) => (
                     <li key={pIdx} className="flex items-start gap-2.5">
-                      <span aria-hidden="true" className="text-emerald-400 font-bold select-none text-base leading-tight mt-0.5">•</span>
+                      <span aria-hidden="true" className="text-emerald-400 font-bold select-none text-base leading-tight mt-1">•</span>
                       <span>{pt}</span>
                     </li>
                   ))}
                 </ul>
 
-                <div className="mt-6 pt-5 border-t border-white/5 flex flex-wrap gap-2">
+                <div className="mt-5 pt-4 border-t border-white/8 flex flex-wrap gap-2">
                   {exp.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="px-2.5 py-1 rounded-md bg-white/5 font-mono text-xs text-slate-300 border border-white/5 hover:border-emerald-500/30 transition-colors"
+                      className="px-2.5 py-1 rounded-md bg-white/[0.06] font-mono text-xs text-slate-200 border border-white/8 hover:border-emerald-500/30 transition-colors"
                     >
                       {tag}
                     </span>

@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { TERMINAL_COMMANDS, PROFILE, SKILLS, PROJECTS } from "../data/resume";
-import { Terminal as TerminalIcon, CornerDownLeft, Trash2, Sparkles, Send } from "lucide-react";
+import { Terminal as TerminalIcon, CornerDownLeft, Trash2 } from "lucide-react";
 
 interface TerminalProps {
   onOpenCvModal?: () => void;
@@ -176,7 +176,7 @@ export default function Terminal({ onOpenCvModal, lang = "en" }: TerminalProps) 
     <div
       data-testid="hero-terminal"
       dir="ltr"
-      className="rounded-2xl border border-white/10 bg-[#0B111D]/95 shadow-2xl overflow-hidden font-mono text-xs sm:text-sm flex flex-col text-left"
+      className="rounded-2xl border border-white/12 bg-[#0B111D]/95 shadow-2xl overflow-hidden font-mono text-xs sm:text-sm flex flex-col text-left"
     >
       {/* Top Window Bar */}
       <div className="flex items-center justify-between border-b border-white/5 px-4 py-3 bg-[#090E17]/80">
@@ -185,21 +185,22 @@ export default function Terminal({ onOpenCvModal, lang = "en" }: TerminalProps) 
           <div className="h-2.5 w-2.5 rounded-full bg-[#F59E0B]" />
           <div className="h-2.5 w-2.5 rounded-full bg-[#10B981]" />
         </div>
-        <div className="text-slate-400 text-xs tracking-wider flex items-center gap-1.5">
-          <TerminalIcon className="w-3.5 h-3.5 text-emerald-400" />
-          <span>salehi@backend ~ zsh (interactive)</span>
+        <div className="text-slate-300 text-[11px] sm:text-xs tracking-wider flex items-center gap-1.5 min-w-0 px-2">
+          <TerminalIcon className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+          <span className="truncate">salehi@backend ~ zsh<span className="hidden sm:inline"> (interactive)</span></span>
         </div>
         <button
           onClick={() => setHistory([])}
           title="Clear screen"
-          className="text-slate-500 hover:text-slate-300 transition-colors"
+          aria-label="Clear screen"
+          className="text-slate-400 hover:text-slate-200 transition-colors p-1.5 rounded-md min-h-[32px] min-w-[32px] flex items-center justify-center"
         >
           <Trash2 className="w-3.5 h-3.5" />
         </button>
       </div>
 
       {/* Tabs Row (--info, --stack, --experience, --contact) */}
-      <div className="flex items-center gap-2 px-3 sm:px-4 py-2 border-b border-white/5 bg-[#090E17]/40 overflow-x-auto scrollbar-none">
+      <div className="flex flex-wrap items-center gap-2 px-3 sm:px-4 py-2 border-b border-white/5 bg-[#090E17]/40">
         {TERMINAL_COMMANDS.map((c, i) => (
           <button
             key={c.id}
@@ -219,9 +220,9 @@ export default function Terminal({ onOpenCvModal, lang = "en" }: TerminalProps) 
       <div
         ref={terminalBodyRef}
         onClick={() => inputRef.current?.focus({ preventScroll: true })}
-        className="p-4 sm:p-5 h-[280px] sm:h-[320px] overflow-y-auto space-y-4 scrollbar-thin cursor-text"
+        className="p-4 sm:p-5 h-[260px] sm:h-[320px] overflow-y-auto space-y-4 cursor-text"
       >
-        <div className="text-[11px] text-slate-500 mb-2">
+        <div className="text-[11px] text-slate-400 mb-2 leading-relaxed">
           Last login: {today || "—"} on ttys004 · Type <span className="text-emerald-400 font-semibold">'help'</span> for available commands.
         </div>
 
@@ -278,20 +279,21 @@ export default function Terminal({ onOpenCvModal, lang = "en" }: TerminalProps) 
             onChange={(e) => setInputVal(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder="Type 'help' or command here..."
-            className="flex-1 bg-transparent border-none outline-none text-slate-100 font-mono text-xs sm:text-sm placeholder:text-slate-600 focus:ring-0"
+            aria-label="Terminal command"
+            className="flex-1 bg-transparent border-none outline-none text-slate-100 font-mono text-xs sm:text-sm placeholder:text-slate-500 focus:ring-0"
           />
         </div>
       </div>
 
       {/* Mobile Quick Tap Action Bar */}
-      <div className="px-3 sm:px-4 py-2 border-t border-white/5 bg-[#090E17]/60 flex items-center justify-between gap-2 overflow-x-auto scrollbar-none">
-        <div className="flex items-center gap-1.5 shrink-0">
-          <span className="text-[10px] text-slate-500 uppercase font-mono mr-1">Quick:</span>
+      <div className="px-3 sm:px-4 py-2.5 border-t border-white/5 bg-[#090E17]/60 flex items-start justify-between gap-2">
+        <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+          <span className="text-[10px] text-slate-400 uppercase font-mono mr-1">Quick:</span>
           {quickPills.map((pill) => (
             <button
               key={pill.cmd}
               onClick={() => handleRunCommand(pill.cmd)}
-              className="px-2 py-0.5 rounded text-[11px] font-mono bg-white/5 hover:bg-emerald-500/20 hover:text-emerald-300 text-slate-400 border border-white/5 transition-colors whitespace-nowrap"
+              className="px-2 py-1 rounded text-[11px] font-mono bg-white/5 hover:bg-emerald-500/20 hover:text-emerald-300 text-slate-300 border border-white/8 transition-colors whitespace-nowrap min-h-[28px]"
             >
               {pill.label}
             </button>

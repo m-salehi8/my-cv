@@ -70,6 +70,10 @@ export default function App({ initialLang = "fa" }: { initialLang?: Lang }) {
         }`}
         dir={lang === "fa" ? "rtl" : "ltr"}
       >
+        <a href="#main" className="skip-link">
+          {lang === "fa" ? "رفتن به محتوا" : "Skip to content"}
+        </a>
+
         {/* Top Navbar */}
         <Navbar
           lang={lang}
@@ -78,7 +82,7 @@ export default function App({ initialLang = "fa" }: { initialLang?: Lang }) {
         />
 
         {/* Main Sections */}
-        <main className="pb-28 lg:pb-0">
+        <main id="main" className="pb-[calc(6.5rem+env(safe-area-inset-bottom))] lg:pb-0">
           <Hero lang={lang} onOpenCvModal={() => setCvModalOpen(true)} />
           <About lang={lang} />
           <Skills lang={lang} />
@@ -110,7 +114,7 @@ export default function App({ initialLang = "fa" }: { initialLang?: Lang }) {
           <button
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             aria-label={lang === "fa" ? "بازگشت به بالا" : "Back to top"}
-            className="fixed bottom-24 lg:bottom-8 right-4 lg:right-8 z-40 h-11 w-11 rounded-xl border border-emerald-500/30 bg-[#0B111D]/90 backdrop-blur-xl text-emerald-400 hover:bg-emerald-500/15 hover:border-emerald-400/60 transition-all shadow-lg shadow-black/50 flex items-center justify-center animate-in fade-in zoom-in-95 cursor-pointer"
+            className="fixed bottom-8 end-4 lg:end-8 z-40 hidden lg:flex h-11 w-11 rounded-xl border border-emerald-500/30 bg-[#0B111D]/90 backdrop-blur-xl text-emerald-400 hover:bg-emerald-500/15 hover:border-emerald-400/60 focus-visible:outline-none transition-all shadow-lg shadow-black/50 items-center justify-center animate-in fade-in zoom-in-95 cursor-pointer"
           >
             <ArrowUp className="w-4 h-4" />
           </button>

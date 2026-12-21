@@ -23,6 +23,18 @@
     position: relative;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    line-height: 1.65;
+  }
+
+  html[lang="fa"] body {
+    line-height: 1.85;
+  }
+
+  html[lang="fa"] h1,
+  html[lang="fa"] h2,
+  html[lang="fa"] h3 {
+    line-height: 1.35;
+    letter-spacing: 0;
   }
 }
 
@@ -36,6 +48,24 @@
 
 .font-vazirmatn {
   font-family: 'Vazirmatn Variable', var(--font-sans);
+}
+
+.skip-link {
+  position: absolute;
+  inset-inline-start: 1rem;
+  top: -4rem;
+  z-index: 80;
+  border-radius: 0.75rem;
+  background: #10b981;
+  color: #020617;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.6rem 0.9rem;
+}
+
+.skip-link:focus {
+  top: 0.75rem;
 }
 
 /* Custom Scrollbar */
@@ -124,7 +154,11 @@
 @media (prefers-reduced-motion: reduce) { .hero-rise { animation: none; } }
 
 /* ---------- Layout/perf polish ---------- */
-section[id], footer[id] { scroll-margin-top: 5.5rem; }
+section[id], footer[id] { scroll-margin-top: 5.75rem; }
+
+@media (max-width: 1023px) {
+  section[id], footer[id] { scroll-margin-top: 5.25rem; }
+}
 
 /* Skip layout/paint work for sections that are far off-screen. */
 #about, #stack, #experience, #projects {
@@ -138,9 +172,22 @@ section[id], footer[id] { scroll-margin-top: 5.5rem; }
   border-radius: 6px;
 }
 
+input:focus-visible,
+textarea:focus-visible {
+  outline-offset: 2px;
+}
+
+.req-status {
+  gap: 0.45rem;
+}
+
 /* ---------- Section headings as a request/response pair ---------- */
 .req-wire {
   transform-origin: left center;
+}
+
+@media (max-width: 639px) {
+  .req-wire { display: none; }
 }
 .js .req-wire { transform: scaleX(0); }
 .js .req-status { opacity: 0; }

@@ -57,13 +57,13 @@ export default function TerminalTyping({
   return (
     <div
       data-testid="hero-terminal-typing"
-      className={`inline-flex items-center gap-2 font-mono text-xs sm:text-sm tracking-wider ${className}`}
+      className={`inline-flex max-w-full items-center gap-2 font-mono text-xs sm:text-sm tracking-wider ${className}`}
     >
-      <span className="text-emerald-400 font-bold select-none">{prefix}</span>
-      <span className="text-slate-200 font-semibold">{currentText}</span>
+      <span className="text-emerald-400 font-bold select-none shrink-0">{prefix}</span>
+      <span className="text-slate-100 font-semibold break-words">{currentText}</span>
       <span
         aria-hidden="true"
-        className="inline-block w-2 sm:w-2.5 h-4 bg-emerald-400 animate-pulse ml-0.5"
+        className="inline-block w-2 sm:w-2.5 h-4 bg-emerald-400 animate-pulse ms-0.5 shrink-0"
       />
     </div>
   );

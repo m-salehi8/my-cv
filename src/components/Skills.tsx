@@ -15,15 +15,15 @@ export default function Skills({ lang }: SkillsProps) {
       case "code":
         return <Code className="w-5 h-5 text-emerald-400" />;
       case "database":
-        return <Database className="w-5 h-5 text-cyan-400" />;
+        return <Database className="w-5 h-5 text-teal-300" />;
       case "server":
-        return <Server className="w-5 h-5 text-indigo-400" />;
+        return <Server className="w-5 h-5 text-cyan-300" />;
       case "spider":
-        return <Bug className="w-5 h-5 text-amber-400" />;
+        return <Bug className="w-5 h-5 text-emerald-300" />;
       case "sparkles":
-        return <Sparkles className="w-5 h-5 text-fuchsia-400" />;
+        return <Sparkles className="w-5 h-5 text-emerald-300" />;
       case "layers":
-        return <Layers className="w-5 h-5 text-teal-400" />;
+        return <Layers className="w-5 h-5 text-teal-300" />;
       default:
         return <Code className="w-5 h-5 text-emerald-400" />;
     }
@@ -33,7 +33,7 @@ export default function Skills({ lang }: SkillsProps) {
     <SectionContainer
       id="stack"
       dataTestId="skills-section"
-      className="py-24 sm:py-32 bg-[#0D1420]/40 relative"
+      className="py-20 sm:py-28 bg-[#0D1420]/40 relative"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
@@ -44,23 +44,23 @@ export default function Skills({ lang }: SkillsProps) {
         />
 
         {/* Category Cards Grid with Staggered Entrance */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
           {SKILLS.map((cat, i) => (
             <SectionItem key={cat.testid} index={i % 3} className="h-full">
-              <SpotlightCard className="h-full p-6 group">
+              <SpotlightCard className="h-full p-5 sm:p-6 group">
                 <div>
                   {/* Header */}
-                  <div className="flex items-center justify-between pb-4 border-b border-white/5">
+                  <div className="flex items-center justify-between pb-4 border-b border-white/8">
                     <div className="flex items-center gap-3">
-                      <div className="p-2.5 rounded-xl bg-white/5 border border-white/10 group-hover:bg-white/10 transition-colors">
+                      <div className="p-2.5 rounded-xl bg-emerald-500/8 border border-emerald-500/15 group-hover:bg-emerald-500/12 transition-colors">
                         {getIcon(cat.icon)}
                       </div>
                       <div>
                         <h3 className="font-display font-bold text-base sm:text-lg text-white group-hover:text-emerald-300 transition-colors">
                           {lang === "fa" ? cat.titleFa : cat.title}
                         </h3>
-                        <span className="font-mono text-[10px] text-slate-500">
-                          {cat.items.length} {lang === "fa" ? "ابزار" : "TOOLS"}
+                        <span className="font-mono text-[11px] text-slate-400">
+                          {cat.items.length} {lang === "fa" ? "ابزار" : "tools"}
                         </span>
                       </div>
                     </div>
@@ -71,7 +71,7 @@ export default function Skills({ lang }: SkillsProps) {
                     {cat.items.map((item) => (
                       <span
                         key={item}
-                        className="px-3 py-1.5 rounded-lg font-mono text-xs bg-white/5 text-slate-300 border border-white/5"
+                        className="px-2.5 py-1.5 rounded-lg font-mono text-xs bg-white/[0.06] text-slate-200 border border-white/8"
                       >
                         {item}
                       </span>

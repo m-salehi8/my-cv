@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { PROFILE } from "../data/resume";
 import { X, Download, ExternalLink, FileText, CheckCircle2 } from "lucide-react";
 
@@ -9,6 +9,18 @@ interface CvModalProps {
 }
 
 export default function CvModal({ isOpen, onClose, lang }: CvModalProps) {
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = previous;
+    };
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
   const isFa = lang === "fa";
@@ -19,6 +31,9 @@ export default function CvModal({ isOpen, onClose, lang }: CvModalProps) {
   return (
     <div
       onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cv-modal-title"
       className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-md animate-in fade-in duration-200"
     >
       <div
@@ -32,7 +47,7 @@ export default function CvModal({ isOpen, onClose, lang }: CvModalProps) {
               <FileText className="w-5 h-5" />
             </div>
             <div className="min-w-0">
-              <h3 className="font-display font-bold text-sm sm:text-base text-white truncate">
+              <h3 id="cv-modal-title" className="font-display font-bold text-sm sm:text-base text-white truncate">
                 {fileName}
               </h3>
               <p className="font-mono text-[11px] text-slate-400 truncate">
@@ -41,7 +56,7 @@ export default function CvModal({ isOpen, onClose, lang }: CvModalProps) {
             </div>
           </div>
 
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0 ml-2">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0 ms-2">
             <a
               href={cvUrl}
               download={fileName}
@@ -54,8 +69,8 @@ export default function CvModal({ isOpen, onClose, lang }: CvModalProps) {
 
             <button
               onClick={onClose}
-              className="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors"
-              aria-label="Close modal"
+              className="p-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition-colors min-h-[40px] min-w-[40px] flex items-center justify-center"
+              aria-label={lang === "fa" ? "بستن" : "Close modal"}
             >
               <X className="w-5 h-5" />
             </button>
@@ -92,9 +107,9 @@ export default function CvModal({ isOpen, onClose, lang }: CvModalProps) {
         </div>
 
         {/* Modal Footer Summary */}
-        <div className="px-6 py-3 border-t border-white/10 bg-[#090E17]/80 flex items-center justify-between font-mono text-[11px] text-slate-400">
+        <div className="px-4 sm:px-6 py-3 border-t border-white/10 bg-[#090E17]/80 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 font-mono text-[11px] text-slate-300">
           <span className="flex items-center gap-1.5 text-emerald-400">
-            <CheckCircle2 className="w-3.5 h-3.5" />
+            <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
             <span>{lang === "fa" ? "نسخه رسمی و تاییدشده ۲۰۲۶" : "Verified 2026 Production Edition"}</span>
           </span>
           <a

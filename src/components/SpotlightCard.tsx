@@ -27,7 +27,7 @@ export default function SpotlightCard({
     <div
       ref={divRef}
       onPointerMove={handlePointerMove}
-      className={`group/spot relative overflow-hidden rounded-2xl border border-white/10 bg-[#0B111D]/80 transition-[border-color,box-shadow] duration-300 hover:border-emerald-500/40 hover:shadow-[0_8px_30px_rgba(0,0,0,0.4)] ${className}`}
+      className={`group/spot relative overflow-hidden rounded-2xl border border-white/12 bg-[#0B111D]/88 transition-[border-color,box-shadow,transform] duration-300 hover:border-emerald-500/45 hover:shadow-[0_10px_32px_rgba(0,0,0,0.42)] ${className}`}
       {...props}
     >
       <div
