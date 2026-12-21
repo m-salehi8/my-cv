@@ -31,6 +31,12 @@ app.use((req, res, next) => {
   if (req.path === '/' && (req.query.lang === 'en' || req.query.lang === 'fa')) {
     return res.redirect(301, req.query.lang === 'en' ? '/en/' : '/');
   }
+  if (req.path === '/en') {
+    return res.redirect(301, '/en/');
+  }
+  if (/^\/(?:en\/)?projects\/[a-z0-9-]+$/.test(req.path)) {
+    return res.redirect(301, `${req.path}/`);
+  }
   next();
 });
 

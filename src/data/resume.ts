@@ -56,6 +56,7 @@ export interface ExperienceItem {
 
 export interface ProjectItem {
   index: string;
+  slug: string;
   title: string;
   titleFa?: string;
   role: string;
@@ -280,6 +281,7 @@ export const EXPERIENCE: ExperienceItem[] = [
 export const PROJECTS: ProjectItem[] = [
   {
     index: "01",
+    slug: "datacanvas",
     title: "DataCanvas — AI-Powered Business Intelligence",
     titleFa: "دیتاکانواس — هوش تجاری مبتنی بر هوش مصنوعی",
     role: "Independent product",
@@ -296,6 +298,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     index: "02",
+    slug: "jaryan",
     title: "Jaryan — No-Code Workflow Automation",
     titleFa: "جریان — اتوماسیون گردش‌کار بدون کد",
     role: "Independent product",
@@ -312,6 +315,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     index: "03",
+    slug: "football-pipeline",
     title: "Football Match Data Pipeline",
     titleFa: "پایپ‌لاین داده مسابقات فوتبال",
     role: "Data Engineering",
@@ -325,6 +329,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     index: "04",
+    slug: "mrtrader-academy",
     title: "MrTrader Academy",
     titleFa: "آکادمی مستر تریدر",
     role: "Full-Stack & Infrastructure (remote)",
@@ -339,6 +344,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     index: "05",
+    slug: "smart-shopping",
     title: "Smart Shopping Assistant",
     titleFa: "دستیار خرید هوشمند",
     role: "Backend & Data Engineering",
@@ -352,6 +358,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     index: "06",
+    slug: "kolbar",
     title: "kolbar",
     titleFa: "کولبر (kolbar)",
     role: "GitHub repository",
@@ -366,6 +373,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     index: "07",
+    slug: "nova",
     title: "Nova",
     titleFa: "استودیو نوا",
     role: "GitHub repository",
@@ -380,6 +388,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     index: "08",
+    slug: "cockpit",
     title: "CockPit",
     titleFa: "CockPit",
     role: "GitHub repository",
@@ -394,6 +403,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     index: "09",
+    slug: "surfsense",
     title: "SurfSense",
     titleFa: "SurfSense",
     role: "Persian localization",
@@ -408,6 +418,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     index: "10",
+    slug: "open-notebook",
     title: "open-notebook",
     titleFa: "open-notebook",
     role: "Persian localization",
@@ -421,6 +432,10 @@ export const PROJECTS: ProjectItem[] = [
     url: "https://github.com/m-salehi8/open-notebook",
   },
 ];
+
+export function projectBySlug(slug: string): ProjectItem | undefined {
+  return PROJECTS.find((project) => project.slug === slug);
+}
 
 export const TERMINAL_COMMANDS: TerminalCommand[] = [
   {

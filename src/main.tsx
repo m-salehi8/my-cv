@@ -12,7 +12,7 @@ import './index.css';
 const root = document.getElementById('root')!;
 const app = (
   <StrictMode>
-    <App initialLang={langFromPath(window.location.pathname)} />
+    <App initialLang={langFromPath(window.location.pathname)} initialPath={window.location.pathname} />
   </StrictMode>
 );
 

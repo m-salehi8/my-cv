@@ -1,4 +1,4 @@
-// Renders the React app to static HTML for `/` (fa) and `/en/` (en) after `vite build`.
+// Renders the React app to static HTML for `/` (fa), `/en/` (en), and each project page.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -25,6 +25,8 @@ try {
   const { render } = await vite.ssrLoadModule('/src/entry-server.tsx');
   const { SEO, SITE_URL } = await vite.ssrLoadModule('/src/data/seo.ts');
   const { buildJsonLd } = await vite.ssrLoadModule('/src/data/structuredData.ts');
+  const { PROJECTS } = await vite.ssrLoadModule('/src/data/resume.ts');
+  const { allProjectPaths } = await vite.ssrLoadModule('/src/lib/routes.ts');
 
   // The face that paints the headline in each language; preloading it avoids a late font swap.
   const assets = fs.readdirSync(path.join(dist, 'assets'));
@@ -60,12 +62,55 @@ try {
       /<!-- structured-data -->/,
       `${preload}<script type="application/ld+json">${jsonLd}</script>`
     );
-    html = replaceTag(html, /<div id="root"><\/div>/, `<div id="root">${await render(lang)}</div>`);
+    html = replaceTag(html, /<div id="root"><\/div>/, `<div id="root">${await render(lang, meta.path)}</div>`);
 
     const outDir = lang === 'fa' ? dist : path.join(dist, 'en');
     fs.mkdirSync(outDir, { recursive: true });
     fs.writeFileSync(path.join(outDir, 'index.html'), html);
     console.log(`prerendered ${meta.path} (${(html.length / 1024).toFixed(1)} kB)`);
+  }
+
+  const applyPageMeta = (html, lang, title, description, url) => {
+    const meta = SEO[lang];
+    html = replaceTag(html, /<html lang="fa" dir="rtl">/, `<html lang="${lang}" dir="${lang === 'fa' ? 'rtl' : 'ltr'}">`);
+    html = replaceTag(html, /<title>.*?<\/title>/s, `<title>${escapeAttr(title)}</title>`);
+    html = replaceTag(html, /(<meta\s+name="description"\s+content=")[^"]*(")/s, `$1${escapeAttr(description)}$2`);
+    html = replaceTag(html, /(<meta name="keywords" content=")[^"]*(")/, `$1${escapeAttr(meta.keywords)}$2`);
+    html = replaceTag(html, /(<link rel="canonical" href=")[^"]*(")/, `$1${url}$2`);
+    html = replaceTag(html, /(<meta property="og:url" content=")[^"]*(")/, `$1${url}$2`);
+    html = replaceTag(html, /(<meta property="og:title" content=")[^"]*(")/, `$1${escapeAttr(title)}$2`);
+    html = replaceTag(html, /(<meta\s+property="og:description"\s+content=")[^"]*(")/s, `$1${escapeAttr(description)}$2`);
+    html = replaceTag(html, /(<meta property="og:locale" content=")[^"]*(")/, `$1${meta.locale}$2`);
+    html = replaceTag(html, /(<meta name="twitter:title" content=")[^"]*(")/, `$1${escapeAttr(title)}$2`);
+    html = replaceTag(html, /(<meta\s+name="twitter:description"\s+content=")[^"]*(")/s, `$1${escapeAttr(description)}$2`);
+    const other = lang === 'fa' ? 'en' : 'fa';
+    html = replaceTag(html, /(<meta property="og:locale:alternate" content=")[^"]*(")/, `$1${SEO[other].locale}$2`);
+    html = replaceTag(html, /(<meta property="og:image:alt" content=")[^"]*(")/, `$1${escapeAttr(meta.imageAlt)}$2`);
+    html = replaceTag(html, /(<meta name="twitter:image:alt" content=")[^"]*(")/, `$1${escapeAttr(meta.imageAlt)}$2`);
+    return html;
+  };
+
+  for (const page of allProjectPaths()) {
+    const project = PROJECTS.find((item) => item.slug === page.slug);
+    const titleName = page.lang === 'fa' && project.titleFa ? project.titleFa : project.title;
+    const person = page.lang === 'fa' ? 'محمدرضا صالحی' : 'Mohammad Reza Salehi';
+    const title = `${titleName} | ${person}`;
+    const description = page.lang === 'fa' && project.descriptionFa ? project.descriptionFa : project.description;
+    const url = `${SITE_URL}${page.path}`;
+    let html = applyPageMeta(template, page.lang, title, description, url);
+    const font = assets.find((f) => fontFor[page.lang].test(f));
+    const preload = font ? `<link rel="preload" href="/assets/${font}" as="font" type="font/woff2" crossorigin />\n    ` : '';
+    const jsonLd = JSON.stringify(buildJsonLd(page.lang)).replace(/</g, '\\u003c');
+    html = replaceTag(
+      html,
+      /<!-- structured-data -->/,
+      `${preload}<script type="application/ld+json">${jsonLd}</script>`
+    );
+    html = replaceTag(html, /<div id="root"><\/div>/, `<div id="root">${await render(page.lang, page.path)}</div>`);
+    const outDir = path.join(dist, page.path.replace(/^\//, '').replace(/\/$/, ''));
+    fs.mkdirSync(outDir, { recursive: true });
+    fs.writeFileSync(path.join(outDir, 'index.html'), html);
+    console.log(`prerendered ${page.path} (${(html.length / 1024).toFixed(1)} kB)`);
   }
 
   // Sitemap lists both language URLs, each carrying the full hreflang set.
@@ -74,7 +119,7 @@ try {
     .map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${SITE_URL}${SEO[l].path}" />`)
     .concat(`    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE_URL}/" />`)
     .join('\n');
-  const urls = ['fa', 'en']
+  const homeUrls = ['fa', 'en']
     .map(
       (l) => `  <url>
     <loc>${SITE_URL}${SEO[l].path}</loc>
@@ -86,6 +131,23 @@ ${alternates}
   </url>`
     )
     .join('\n');
+  const projectUrls = PROJECTS.map((project) => {
+    const fa = `${SITE_URL}/projects/${project.slug}/`;
+    const en = `${SITE_URL}/en/projects/${project.slug}/`;
+    const projectAlternates = `    <xhtml:link rel="alternate" hreflang="fa" href="${fa}" />
+    <xhtml:link rel="alternate" hreflang="en" href="${en}" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="${fa}" />`;
+    return [fa, en]
+      .map(
+        (loc) => `  <url>
+    <loc>${loc}</loc>
+${projectAlternates}
+    <lastmod>${today}</lastmod>
+  </url>`
+      )
+      .join('\n');
+  }).join('\n');
+  const urls = `${homeUrls}\n${projectUrls}`;
   fs.writeFileSync(
     path.join(dist, 'sitemap.xml'),
     `<?xml version="1.0" encoding="UTF-8"?>
