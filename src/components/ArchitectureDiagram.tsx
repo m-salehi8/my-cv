@@ -16,7 +16,8 @@ const ORIGIN_Y = 120;
 const HW = 64;
 const HH = 34;
 const DEPTH = 40;
-const LABEL_Y = HH + DEPTH + 40;
+const LABEL_Y = HH + DEPTH + 48;
+const LABEL_GAP = 22;
 
 function iso(col: number, row: number) {
   return {
@@ -186,14 +187,35 @@ export default function ArchitectureDiagram({ architecture, lang }: Architecture
   const activeNode = architecture.nodes.find((node) => node.id === activeId) ?? architecture.nodes[0];
   const uid = architecture.slug;
 
+  const labelPos = (node: (typeof architecture.nodes)[number]) => {
+    const point = iso(node.col, node.row);
+    const side = node.labelSide ?? "below";
+    const stacked = formFor(node.id) === "source" || formFor(node.id) === "dataset";
+    const topClear = (stacked ? HH + 22 : HH) + LABEL_GAP + 18;
+    const dx = node.labelDx ?? 0;
+    const dy = node.labelDy ?? 0;
+    if (side === "left") return { x: point.x - HW - 28 + dx, y: point.y + 20 + dy, anchor: "end" as const };
+    if (side === "right") return { x: point.x + HW + 28 + dx, y: point.y + 20 + dy, anchor: "start" as const };
+    if (side === "above") return { x: point.x + dx, y: point.y - topClear + dy, anchor: "middle" as const };
+    return { x: point.x + dx, y: point.y + LABEL_Y + dy, anchor: "middle" as const };
+  };
+
+  const labelBox = (node: (typeof architecture.nodes)[number]) => {
+    const pos = labelPos(node);
+    const text = node.label.en.length >= node.label.fa.length ? node.label.en : node.label.fa;
+    const width = Math.max(42, text.length * 7.4);
+    const left = pos.anchor === "end" ? pos.x - width : pos.anchor === "middle" ? pos.x - width / 2 : pos.x;
+    return { left, right: left + width, top: pos.y - 16, bottom: pos.y + 8 };
+  };
+
   const floor = useMemo(() => {
     const cols = architecture.nodes.map((node) => node.col);
     const rows = architecture.nodes.map((node) => node.row);
-    const pad = compact ? 0.48 : 0.72;
+    const pad = compact ? 0.58 : 1.05;
     const minC = Math.min(...cols) - pad;
-    const maxC = Math.max(...cols) + pad + 0.06;
+    const maxC = Math.max(...cols) + pad + (compact ? 0.12 : 0.55);
     const minR = Math.min(...rows) - pad;
-    const maxR = Math.max(...rows) + pad + 0.2;
+    const maxR = Math.max(...rows) + pad + (compact ? 0.28 : 1.15);
     const nw = iso(minC, minR);
     const ne = iso(maxC, minR);
     const se = iso(maxC, maxR);
@@ -211,9 +233,16 @@ export default function ArchitectureDiagram({ architecture, lang }: Architecture
     ];
     const xs = points.map((p) => p.x);
     const ys = points.map((p) => p.y);
-    const padX = compact ? 78 : 148;
-    const padTop = compact ? 36 : 64;
-    const padBottom = compact ? 56 : LABEL_Y + 24;
+    if (!compact) {
+      for (const node of architecture.nodes) {
+        const box = labelBox(node);
+        xs.push(box.left, box.right);
+        ys.push(box.top, box.bottom);
+      }
+    }
+    const padX = compact ? 28 : 36;
+    const padTop = compact ? 28 : 32;
+    const padBottom = compact ? 36 : 28;
     return {
       minX: Math.min(...xs) - padX,
       minY: Math.min(...ys) - padTop,
@@ -280,15 +309,6 @@ export default function ArchitectureDiagram({ architecture, lang }: Architecture
     const path = `M${start.x} ${start.y} Q ${mx - uy * 16} ${my + curve} ${end.x} ${end.y}`;
     const angle = (Math.atan2(end.y - my, end.x - mx) * 180) / Math.PI;
     return { path, end, angle };
-  };
-
-  const labelPos = (node: (typeof architecture.nodes)[number]) => {
-    const point = iso(node.col, node.row);
-    const side = node.labelSide ?? "below";
-    if (side === "left") return { x: point.x - 86, y: point.y + 18, anchor: "end" as const };
-    if (side === "right") return { x: point.x + 86, y: point.y + 18, anchor: "start" as const };
-    if (side === "above") return { x: point.x, y: point.y - 54, anchor: "middle" as const };
-    return { x: point.x, y: point.y + LABEL_Y, anchor: "middle" as const };
   };
 
   const tiles = useMemo(() => {

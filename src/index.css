@@ -578,16 +578,16 @@ textarea:focus-visible {
   stroke-width: 3px;
 }
 .arch-label {
-  fill: #e6d9cb;
+  fill: #f6f0e6;
   font-size: 13px;
   font-family: var(--font-sans);
   paint-order: stroke;
-  stroke: #100e12;
-  stroke-width: 6px;
+  stroke: #09080a;
+  stroke-width: 7px;
   stroke-linejoin: round;
   pointer-events: none;
 }
-.arch-label.is-live { fill: #f0e2d2; }
+.arch-label.is-live { fill: #f6f0e6; }
 .arch-label.is-current { fill: #f0c48a; }
 .arch-node.is-live .arch-index { fill: #f0c48a; }
 .arch-shadow { fill: rgba(0, 0, 0, 0.38); }
@@ -685,11 +685,11 @@ textarea:focus-visible {
   .arch-selected { display: flex; }
   .arch-rail { display: none; }
   .arch-svg {
-    min-width: 430px;
-    min-height: 230px;
+    min-width: 0;
+    min-height: 210px;
   }
   .arch-index { font-size: 13px; }
-  .arch-stage { -webkit-overflow-scrolling: touch; }
+  .arch-stage { overflow-x: hidden; }
 }
 
 @media (prefers-reduced-motion: reduce) {

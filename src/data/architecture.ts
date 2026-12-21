@@ -14,6 +14,8 @@ export interface ArchNode {
   row: number;
   /** Desktop label placement so names stay clear of nearby volumes. */
   labelSide?: "below" | "left" | "right" | "above";
+  labelDx?: number;
+  labelDy?: number;
 }
 
 export interface ArchEdge {
@@ -57,6 +59,8 @@ export const ARCHITECTURES: ProjectArchitecture[] = [
         col: 1,
         row: 1,
         labelSide: "above",
+        labelDx: 58,
+        labelDy: -10,
         label: { en: "Table detection", fa: "تشخیص جدول" },
         short: { en: "Tables", fa: "جدول" },
         detail: {
@@ -246,7 +250,7 @@ export const ARCHITECTURES: ProjectArchitecture[] = [
         id: "crawl",
         col: 2,
         row: 1,
-        labelSide: "below",
+        labelSide: "above",
         label: { en: "Scrapy crawlers", fa: "خزنده Scrapy" },
         short: { en: "Scrapy", fa: "Scrapy" },
         detail: {
@@ -258,7 +262,7 @@ export const ARCHITECTURES: ProjectArchitecture[] = [
         id: "index",
         col: 3,
         row: 1,
-        labelSide: "below",
+        labelSide: "above",
         label: { en: "~500K matches", fa: "حدود ۵۰۰ هزار مسابقه" },
         short: { en: "~500K", fa: "۵۰۰هزار" },
         detail: {
@@ -270,7 +274,7 @@ export const ARCHITECTURES: ProjectArchitecture[] = [
         id: "etl",
         col: 4,
         row: 1,
-        labelSide: "below",
+        labelSide: "above",
         label: { en: "ETL", fa: "ETL" },
         short: { en: "ETL", fa: "ETL" },
         detail: {
@@ -282,7 +286,7 @@ export const ARCHITECTURES: ProjectArchitecture[] = [
         id: "use",
         col: 5,
         row: 1,
-        labelSide: "below",
+        labelSide: "right",
         label: { en: "Analytics · ML", fa: "تحلیل · آموزش مدل" },
         short: { en: "ML", fa: "مدل" },
         detail: {
@@ -310,6 +314,7 @@ export const ARCHITECTURES: ProjectArchitecture[] = [
         id: "shops",
         col: 0,
         row: 1,
+        labelSide: "left",
         label: { en: "Local retailers", fa: "خرده‌فروشان محلی" },
         short: { en: "Shops", fa: "فروشگاه" },
         detail: {
@@ -321,6 +326,7 @@ export const ARCHITECTURES: ProjectArchitecture[] = [
         id: "crawl",
         col: 1,
         row: 1,
+        labelSide: "above",
         label: { en: "Inventory crawlers", fa: "خزنده پایش موجودی" },
         short: { en: "Crawl", fa: "خزنده" },
         detail: {
@@ -332,6 +338,7 @@ export const ARCHITECTURES: ProjectArchitecture[] = [
         id: "backend",
         col: 2,
         row: 1,
+        labelSide: "above",
         label: { en: "Backend", fa: "بک‌اند" },
         short: { en: "Backend", fa: "بک‌اند" },
         detail: {
@@ -343,6 +350,7 @@ export const ARCHITECTURES: ProjectArchitecture[] = [
         id: "data",
         col: 3,
         row: 1,
+        labelSide: "above",
         label: { en: "Product data", fa: "داده محصول" },
         short: { en: "Data", fa: "داده" },
         detail: {
@@ -354,6 +362,7 @@ export const ARCHITECTURES: ProjectArchitecture[] = [
         id: "model",
         col: 4,
         row: 1,
+        labelSide: "right",
         label: { en: "AI model ingest", fa: "ورود به مدل" },
         short: { en: "Model", fa: "مدل" },
         detail: {
