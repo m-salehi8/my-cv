@@ -103,7 +103,7 @@ export default function Terminal({ onOpenCvModal, lang = "en" }: TerminalProps) 
     } else if (lower === "ls" || lower === "ls -la") {
       output = ["drwxr-xr-x  projects/", "drwxr-xr-x  experience/", "-rw-r--r--  cv.pdf", "-rw-r--r--  README.md"];
     } else if (lower === "pwd") {
-      output = ["/home/salehi/istanbul"];
+      output = ["/home/salehi/tehran"];
     } else if (lower === "date") {
       output = [new Date().toString()];
     } else if (lower === "git log" || lower === "git log --oneline") {

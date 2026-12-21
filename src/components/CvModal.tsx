@@ -36,7 +36,7 @@ export default function CvModal({ isOpen, onClose, lang }: CvModalProps) {
                 {fileName}
               </h3>
               <p className="font-mono text-[11px] text-slate-400 truncate">
-                {lang === "fa" ? "مهندس بک‌اند · پایتون / FastAPI / میکروسرویس" : "Backend Developer · Python / FastAPI / Microservices"}
+                {lang === "fa" ? "مهندس ارشد بک‌اند · ایجنت‌های هوش مصنوعی و طراحی سیستم" : "Senior Backend Engineer · AI Agents & System Design"}
               </p>
             </div>
           </div>

@@ -82,7 +82,7 @@ export default function Hero({ lang, onOpenCvModal }: HeroProps) {
               <span className="text-white block">{lang === "fa" ? "محمدرضا" : "MOHAMMADREZA"}</span>
               <span className="text-emerald-400 block mt-0.5 sm:mt-1">{lang === "fa" ? "صالحی" : "SALEHI"}</span>
               {/* The visible role line is animated (empty in the static HTML), so the heading states it too. */}
-              <span className="sr-only">{lang === "fa" ? "، برنامه‌نویس پایتون و توسعه‌دهنده بک‌اند" : ", Python programmer and backend developer"}</span>
+              <span className="sr-only">{lang === "fa" ? "، مهندس ارشد بک‌اند و طراح سیستم" : ", Senior Backend Engineer — AI Agents & System Design"}</span>
             </h1>
 
             {/* Terminal Typing Subtitle: $ MICROSERVICES & ASYNC PIPELINES */}
@@ -92,14 +92,14 @@ export default function Hero({ lang, onOpenCvModal }: HeroProps) {
                 phrases={
                   lang === "fa"
                     ? [
-                        "معماری میکروسرویس و خطوط داده ناهمگام",
-                        "پایتون · FASTAPI · جنگو · POSTGRESQL",
-                        "خزش خودکار وب در مقیاس بزرگ و ایجنت‌های هوش مصنوعی",
+                        "ایجنت‌های هوش مصنوعی و طراحی سیستم",
+                        "پایتون · FASTAPI · جنگو · LANGGRAPH",
+                        "ارکستراسیون ایجنت · مشاهده‌پذیری · ارزیابی",
                       ]
                     : [
-                        "MICROSERVICES & ASYNC PIPELINES",
-                        "PYTHON · FASTAPI · DJANGO · POSTGRES",
-                        "HIGH-THROUGHPUT WEB SCRAPING & LLM AGENTS",
+                        "AI AGENTS & SYSTEM DESIGN",
+                        "PYTHON · FASTAPI · DJANGO · LANGGRAPH",
+                        "AGENT ORCHESTRATION · OBSERVABILITY · EVALUATION",
                       ]
                 }
                 className="text-xs sm:text-sm text-slate-300 font-mono tracking-wider sm:tracking-widest uppercase break-words"
