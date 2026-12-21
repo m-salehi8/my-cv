@@ -142,7 +142,7 @@ export default function Footer({ lang, onOpenCvModal }: FooterProps) {
                   <span className="inline-flex items-center justify-center transition-transform duration-300 ease-out group-hover:scale-125">
                     <Phone className="w-4 h-4 text-emerald-400 shrink-0" />
                   </span>
-                  <span className="truncate whitespace-nowrap text-xs sm:text-sm" dir="ltr">{PROFILE.phone}</span>
+                  <bdi dir="ltr" className="ltr-num truncate whitespace-nowrap text-xs sm:text-sm">{PROFILE.phone}</bdi>
                 </span>
                 <span className="text-[10px] sm:text-[11px] px-2 py-0.5 rounded bg-white/10 text-slate-300 shrink-0 whitespace-nowrap">
                   {copiedPhone ? (lang === "fa" ? "کپی شد!" : "Copied!") : (lang === "fa" ? "کپی شماره" : "Copy")}

@@ -13,6 +13,11 @@
     overflow-x: hidden;
     width: 100%;
     -webkit-text-size-adjust: 100%;
+    scroll-padding-bottom: 0;
+  }
+
+  @media (max-width: 1023px) {
+    html { scroll-padding-bottom: calc(6.5rem + env(safe-area-inset-bottom)); }
   }
 
   body {
@@ -48,6 +53,13 @@
 
 .font-vazirmatn {
   font-family: 'Vazirmatn Variable', var(--font-sans);
+}
+
+.ltr-num,
+bdi[dir="ltr"] {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
 }
 
 .skip-link {

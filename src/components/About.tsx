@@ -84,8 +84,12 @@ export default function About({ lang }: AboutProps) {
                   <div className="text-white font-display font-bold text-lg leading-tight">
                     {PROFILE.fullName}
                   </div>
-                  <div className="text-emerald-300 font-mono text-xs leading-relaxed">
-                    {PROFILE.role}
+                  <div className="text-emerald-300 font-mono text-xs leading-relaxed" dir="ltr">
+                    {PROFILE.role.split(" — ").map((part) => (
+                      <span key={part} className="block">
+                        {part}
+                      </span>
+                    ))}
                   </div>
                 </div>
               </div>
@@ -109,7 +113,7 @@ export default function About({ lang }: AboutProps) {
                 >
                   <span className="flex items-center gap-2">
                     <Phone className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                    <span dir="ltr">{PROFILE.phone}</span>
+                    <bdi dir="ltr" className="ltr-num">{PROFILE.phone}</bdi>
                   </span>
                   <span className="text-[10px] text-emerald-400 font-semibold shrink-0">CALL</span>
                 </a>

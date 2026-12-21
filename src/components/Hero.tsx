@@ -86,7 +86,7 @@ export default function Hero({ lang, onOpenCvModal }: HeroProps) {
             </h1>
 
             {/* Terminal Typing Subtitle: $ MICROSERVICES & ASYNC PIPELINES */}
-            <div className="mt-4 sm:mt-5 lg:mt-3 flex items-start min-h-[1.75rem]">
+            <div className="mt-4 sm:mt-5 lg:mt-3 flex items-start min-h-[3rem] sm:min-h-[1.75rem]">
               <TerminalTyping
                 prefix="$"
                 phrases={

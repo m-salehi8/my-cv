@@ -28,13 +28,15 @@ export default function SectionHeading({
 }: SectionHeadingProps) {
   return (
     <SectionItem data-testid={testid} className="mb-10 sm:mb-14">
-      <div dir="ltr" className="flex flex-wrap items-center gap-x-3 gap-y-1.5 font-mono text-[11px] sm:text-sm">
-        <span className="font-semibold text-emerald-400">{method}</span>
-        <span className="text-slate-200">{route}</span>
-        <span aria-hidden="true" className="req-wire hidden sm:block h-px flex-1 min-w-8 bg-gradient-to-r from-emerald-400/70 to-slate-600/40" />
-        <span className="req-status ms-auto sm:ms-0 flex items-center gap-2 whitespace-nowrap">
+      <div dir="ltr" className="flex flex-col gap-1.5 font-mono text-[11px] sm:flex-row sm:items-center sm:gap-x-3 sm:text-sm">
+        <div className="flex items-center gap-3 min-w-0">
+          <span className="font-semibold text-emerald-400">{method}</span>
+          <span className="text-slate-200">{route}</span>
+          <span aria-hidden="true" className="req-wire hidden sm:block h-px flex-1 min-w-8 bg-gradient-to-r from-emerald-400/70 to-slate-600/40" />
+        </div>
+        <span className="req-status flex items-center gap-2 text-slate-300 sm:whitespace-nowrap">
           <span className="text-emerald-300 font-semibold">{code}</span>
-          <bdi className="text-slate-400">{meta}</bdi>
+          <bdi className="text-slate-300">{meta}</bdi>
         </span>
       </div>
       <h2 className="mt-3 sm:mt-4 font-display text-[1.7rem] leading-snug font-extrabold tracking-tight sm:text-4xl md:text-[2.65rem] text-white text-balance">
