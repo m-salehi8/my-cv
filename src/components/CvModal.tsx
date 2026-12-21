@@ -37,13 +37,13 @@ export default function CvModal({ isOpen, onClose, lang }: CvModalProps) {
       className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-md animate-in fade-in duration-200"
     >
       <div
-        className="relative w-full max-w-4xl max-h-[90vh] bg-[#0D1420] border border-white/15 rounded-2xl shadow-2xl flex flex-col overflow-hidden"
+        className="relative w-full max-w-4xl max-h-[90vh] bg-[#161318] border border-[rgba(246,240,230,0.15)] rounded-2xl shadow-2xl flex flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
-        <div className="flex items-center justify-between px-4 sm:px-6 py-4 border-b border-white/10 bg-[#090E17]/80">
+        <div className="flex items-center justify-between px-4 sm:px-6 py-4 border-b border-[rgba(246,240,230,0.1)] bg-[#09080a]/80">
           <div className="flex items-center gap-3">
-            <div className="p-2 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 shrink-0">
+            <div className="p-2 rounded-lg bg-[#e2a15c]/10 border border-[#e2a15c]/20 text-[#e2a15c] shrink-0">
               <FileText className="w-5 h-5" />
             </div>
             <div className="min-w-0">
@@ -60,7 +60,7 @@ export default function CvModal({ isOpen, onClose, lang }: CvModalProps) {
             <a
               href={cvUrl}
               download={fileName}
-              className="inline-flex items-center gap-1.5 sm:gap-2 rounded-xl bg-emerald-500 px-3 sm:px-4 py-2 font-mono text-xs font-semibold text-slate-950 hover:bg-emerald-400 transition-colors shadow-md shadow-emerald-500/20"
+              className="btn-primary px-3 sm:px-4 py-2 font-mono text-xs"
             >
               <Download className="w-4 h-4 shrink-0" />
               <span className="hidden sm:inline">{lang === "fa" ? "دانلود فایل PDF" : "Download PDF"}</span>
@@ -85,7 +85,7 @@ export default function CvModal({ isOpen, onClose, lang }: CvModalProps) {
             className="w-full h-full min-h-[450px] sm:min-h-[550px] rounded-lg border border-white/5"
           >
             <div className="flex flex-col items-center justify-center p-8 sm:p-12 text-center h-full space-y-4">
-              <FileText className="w-14 sm:w-16 h-14 sm:h-16 text-emerald-400 animate-pulse" />
+              <FileText className="w-14 sm:w-16 h-14 sm:h-16 text-[#e2a15c] animate-pulse" />
               <div className="text-white font-display text-lg font-bold">
                 {lang === "fa" ? "سند رزومه آماده دانلود است" : "Resume Document Ready"}
               </div>
@@ -97,7 +97,7 @@ export default function CvModal({ isOpen, onClose, lang }: CvModalProps) {
               <a
                 href={cvUrl}
                 download={fileName}
-                className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-6 py-3 font-mono text-sm font-semibold text-slate-950 hover:bg-emerald-400 transition-all shadow-lg shadow-emerald-500/20"
+                className="btn-primary px-6 py-3 font-mono text-sm"
               >
                 <Download className="w-4 h-4" />
                 <span>{lang === "fa" ? "دریافت فایل PDF رزومه" : "Download Resume PDF"}</span>
@@ -107,15 +107,15 @@ export default function CvModal({ isOpen, onClose, lang }: CvModalProps) {
         </div>
 
         {/* Modal Footer Summary */}
-        <div className="px-4 sm:px-6 py-3 border-t border-white/10 bg-[#090E17]/80 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 font-mono text-[11px] text-slate-300">
-          <span className="flex items-center gap-1.5 text-emerald-400">
+        <div className="px-4 sm:px-6 py-3 border-t border-[rgba(246,240,230,0.1)] bg-[#09080a]/80 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 font-mono text-[11px] text-[#c4b8a8]">
+          <span className="flex items-center gap-1.5 text-[#e2a15c]">
             <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
             <span>{lang === "fa" ? "نسخه رسمی و تاییدشده ۲۰۲۶" : "Verified 2026 Production Edition"}</span>
           </span>
           <a
             href={otherUrl}
             download={otherUrl.slice(1)}
-            className="hover:text-emerald-300 transition-colors"
+            className="hover:text-[#e2a15c] transition-colors"
           >
             {isFa ? "Download English CV" : "دانلود رزومه فارسی"}
           </a>

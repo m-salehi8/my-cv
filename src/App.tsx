@@ -65,11 +65,12 @@ export default function App({ initialLang = "fa" }: { initialLang?: Lang }) {
     <ToastProvider>
       <SeoHead lang={lang} />
       <div
-        className={`min-h-screen bg-[#0A0E17] text-slate-100 antialiased selection:bg-emerald-500/30 selection:text-emerald-200 overflow-x-hidden w-full relative ${
+        className={`page-canvas min-h-screen text-[#f6f0e6] antialiased selection:bg-[#e2a15c]/30 selection:text-[#f0c48a] overflow-x-hidden w-full relative ${
           lang === "fa" ? "font-vazirmatn" : ""
         }`}
         dir={lang === "fa" ? "rtl" : "ltr"}
       >
+        <div className="page-grain" aria-hidden="true" />
         <a href="#main" className="skip-link">
           {lang === "fa" ? "رفتن به محتوا" : "Skip to content"}
         </a>
@@ -114,7 +115,7 @@ export default function App({ initialLang = "fa" }: { initialLang?: Lang }) {
           <button
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             aria-label={lang === "fa" ? "بازگشت به بالا" : "Back to top"}
-            className="fixed bottom-8 end-4 lg:end-8 z-40 hidden lg:flex h-11 w-11 rounded-xl border border-emerald-500/30 bg-[#0B111D]/90 backdrop-blur-xl text-emerald-400 hover:bg-emerald-500/15 hover:border-emerald-400/60 focus-visible:outline-none transition-all shadow-lg shadow-black/50 items-center justify-center animate-in fade-in zoom-in-95 cursor-pointer"
+            className="fixed bottom-8 end-4 lg:end-8 z-40 hidden lg:flex h-11 w-11 rounded-xl border border-[#e2a15c]/30 bg-[#121014]/90 backdrop-blur-xl text-[#e2a15c] hover:bg-[#e2a15c]/15 hover:border-[#e2a15c]/60 focus-visible:outline-none transition-all shadow-lg shadow-black/50 items-center justify-center animate-in fade-in zoom-in-95 cursor-pointer"
           >
             <ArrowUp className="w-4 h-4" />
           </button>

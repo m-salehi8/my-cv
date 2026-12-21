@@ -10,7 +10,6 @@ interface ExperienceProps {
   lang: "en" | "fa";
 }
 
-// Short commit-style ids: purely decorative, one per role.
 const COMMIT_IDS = ["e4c9a1f", "7b20d3c", "a91f5e8", "3d6c0b2"];
 
 export default function Experience({ lang }: ExperienceProps) {
@@ -29,7 +28,6 @@ export default function Experience({ lang }: ExperienceProps) {
           testid="experience-heading"
         />
 
-        {/* Git-log style timeline: one commit per role, newest first */}
         <div
           ref={containerRef}
           className={`relative ${
@@ -38,13 +36,13 @@ export default function Experience({ lang }: ExperienceProps) {
         >
           <div
             aria-hidden="true"
-            className={`absolute ${isRtl ? "right-0 translate-x-1/2" : "left-0 -translate-x-1/2"} top-6 bottom-6 w-[2px] bg-slate-800/80`}
+            className={`absolute ${isRtl ? "right-0 translate-x-1/2" : "left-0 -translate-x-1/2"} top-6 bottom-6 w-[2px] bg-[#3a322c]`}
           />
           <div
             aria-hidden="true"
             className={`absolute ${
               isRtl ? "right-0 translate-x-1/2" : "left-0 -translate-x-1/2"
-            } top-6 bottom-6 w-[2px] bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,0.9)] origin-top`}
+            } top-6 bottom-6 w-[2px] bg-[#e2a15c] shadow-[0_0_12px_rgba(226,161,92,0.55)] origin-top`}
             style={{ transform: "scaleY(var(--p, 0))" }}
           />
 
@@ -53,12 +51,12 @@ export default function Experience({ lang }: ExperienceProps) {
               <TimelineNode isRtl={isRtl} current={exp.period.includes("Present")} />
 
               <SpotlightCard className="p-5 sm:p-7">
-                <div className="flex items-center gap-2 pb-3 font-mono text-[11px] text-slate-400">
+                <div className="flex items-center gap-2 pb-3 font-mono text-[11px] text-[#8f8478]">
                   <span className="inline-flex items-center gap-2" dir="ltr">
-                    <GitCommitHorizontal className="w-3.5 h-3.5 text-emerald-500/80" aria-hidden="true" />
-                    <span className="text-amber-200/90">{COMMIT_IDS[idx % COMMIT_IDS.length]}</span>
+                    <GitCommitHorizontal className="w-3.5 h-3.5 text-[#e2a15c]/80" aria-hidden="true" />
+                    <span className="text-[#f0c48a]">{COMMIT_IDS[idx % COMMIT_IDS.length]}</span>
                     {exp.period.includes("Present") && (
-                      <span className="rounded border border-emerald-500/30 bg-emerald-500/10 px-1.5 py-px text-emerald-300">
+                      <span className="rounded border border-[#e2a15c]/30 bg-[#e2a15c]/10 px-1.5 py-px text-[#e2a15c]">
                         HEAD → main
                       </span>
                     )}
@@ -67,34 +65,31 @@ export default function Experience({ lang }: ExperienceProps) {
 
                 <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 pb-4">
                   <div>
-                    <h3 className="font-display font-bold text-xl sm:text-2xl text-white tracking-tight">{exp.company}</h3>
-                    <div className="text-emerald-300 font-mono text-xs sm:text-sm mt-1">{exp.role}</div>
+                    <h3 className="font-display font-semibold text-xl sm:text-2xl text-[#f6f0e6] tracking-tight">{exp.company}</h3>
+                    <div className="text-[#e2a15c] font-mono text-xs sm:text-sm mt-1">{exp.role}</div>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-2 sm:gap-3 font-mono text-[11px] sm:text-xs text-slate-300">
-                    <span className="bg-white/6 px-2.5 py-1 rounded-md border border-white/8" dir="ltr">{exp.period}</span>
-                    <span className="flex items-center gap-1 text-slate-300">
-                      <MapPin className="w-3 sm:w-3.5 h-3 sm:h-3.5 text-slate-400" aria-hidden="true" />
+                  <div className="flex flex-wrap items-center gap-2 sm:gap-3 font-mono text-[11px] sm:text-xs text-[#c4b8a8]">
+                    <span className="bg-white/6 px-2.5 py-1 rounded-md border border-[rgba(246,240,230,0.08)]" dir="ltr">{exp.period}</span>
+                    <span className="flex items-center gap-1 text-[#c4b8a8]">
+                      <MapPin className="w-3 sm:w-3.5 h-3 sm:h-3.5 text-[#8f8478]" aria-hidden="true" />
                       <span dir="ltr">{exp.location}</span>
                     </span>
                   </div>
                 </div>
 
-                <ul className="mt-3 space-y-3 font-normal text-slate-200 text-sm sm:text-[15px] leading-7">
+                <ul className="mt-3 space-y-3 font-normal text-[#f6f0e6] text-sm sm:text-[15px] leading-7">
                   {(lang === "fa" && exp.pointsFa ? exp.pointsFa : exp.points).map((pt, pIdx) => (
                     <li key={pIdx} className="flex items-start gap-2.5">
-                      <span aria-hidden="true" className="text-emerald-400 font-bold select-none text-base leading-tight mt-1">•</span>
+                      <span aria-hidden="true" className="text-[#e2a15c] font-bold select-none text-base leading-tight mt-1">•</span>
                       <span>{pt}</span>
                     </li>
                   ))}
                 </ul>
 
-                <div className="mt-5 pt-4 border-t border-white/8 flex flex-wrap gap-2">
+                <div className="mt-5 pt-4 border-t border-[rgba(246,240,230,0.08)] flex flex-wrap gap-2">
                   {exp.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="px-2.5 py-1 rounded-md bg-white/[0.06] font-mono text-xs text-slate-200 border border-white/8 hover:border-emerald-500/30 transition-colors"
-                    >
+                    <span key={tag} className="tag hover:border-[#e2a15c]/30 transition-colors">
                       {tag}
                     </span>
                   ))}
@@ -111,7 +106,6 @@ export default function Experience({ lang }: ExperienceProps) {
 function TimelineNode({ isRtl, current }: { isRtl: boolean; current: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
 
-  // Lights up once the node scrolls past the reading line.
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
@@ -129,7 +123,7 @@ function TimelineNode({ isRtl, current }: { isRtl: boolean; current: boolean }) 
       aria-hidden="true"
       className={`timeline-node absolute top-6 ${isRtl ? "right-0 translate-x-1/2" : "left-0 -translate-x-1/2"} z-10`}
     >
-      <div className={`h-4 w-4 rounded-full bg-[#0A0E17] border-2 flex items-center justify-center ${current ? "node-live" : ""}`}>
+      <div className={`h-4 w-4 rounded-full bg-[#09080a] border-2 flex items-center justify-center ${current ? "node-live" : ""}`}>
         <div className="node-dot h-1.5 w-1.5 rounded-full" />
       </div>
     </div>

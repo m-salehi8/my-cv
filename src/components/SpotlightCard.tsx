@@ -9,12 +9,11 @@ interface SpotlightCardProps extends React.HTMLAttributes<HTMLDivElement> {
 export default function SpotlightCard({
   children,
   className = "",
-  spotlightColor = "rgba(16, 185, 129, 0.14)",
+  spotlightColor = "rgba(226, 161, 92, 0.16)",
   ...props
 }: SpotlightCardProps) {
   const divRef = useRef<HTMLDivElement>(null);
 
-  // Pointer position goes straight to CSS variables: no React re-render per mouse move.
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     const el = divRef.current;
     if (!el || e.pointerType !== "mouse") return;
@@ -27,7 +26,7 @@ export default function SpotlightCard({
     <div
       ref={divRef}
       onPointerMove={handlePointerMove}
-      className={`group/spot relative overflow-hidden rounded-2xl border border-white/12 bg-[#0B111D]/88 transition-[border-color,box-shadow,transform] duration-300 hover:border-emerald-500/45 hover:shadow-[0_10px_32px_rgba(0,0,0,0.42)] ${className}`}
+      className={`group/spot relative overflow-hidden rounded-2xl border border-[rgba(246,240,230,0.12)] bg-[#161318]/90 transition-[border-color,box-shadow,transform] duration-300 hover:border-[#e2a15c]/45 hover:shadow-[0_14px_36px_rgba(0,0,0,0.42)] ${className}`}
       {...props}
     >
       <div

@@ -42,13 +42,13 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
         {toasts.map((toast) => (
           <div
             key={toast.id}
-            className="pointer-events-auto flex items-start gap-3 p-3.5 rounded-xl border border-white/15 bg-[#0B111D]/95 backdrop-blur-2xl shadow-2xl shadow-black/80 text-white animate-in slide-in-from-bottom-3 duration-300"
+            className="pointer-events-auto flex items-start gap-3 p-3.5 rounded-xl border border-[rgba(246,240,230,0.15)] bg-[#121014]/95 backdrop-blur-2xl shadow-2xl shadow-black/80 text-white animate-in slide-in-from-bottom-3 duration-300"
           >
             {toast.type === "success" && (
-              <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+              <CheckCircle2 className="w-4 h-4 text-[#e2a15c] shrink-0 mt-0.5" />
             )}
             {toast.type === "info" && (
-              <Info className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
+              <Info className="w-4 h-4 text-[#8fcfc4] shrink-0 mt-0.5" />
             )}
             {toast.type === "error" && (
               <AlertCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
