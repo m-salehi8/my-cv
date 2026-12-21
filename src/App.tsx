@@ -8,26 +8,37 @@ import Projects from "./components/Projects";
 import Footer from "./components/Footer";
 import MobileQuickBar from "./components/MobileQuickBar";
 import SeoHead from "./components/SeoHead";
+import ProjectPage from "./components/ProjectPage";
+import MissingPage from "./components/MissingPage";
 import { ToastProvider } from "./components/Toast";
 import { ArrowUp } from "lucide-react";
 import { useRootScrollProgress } from "./lib/scroll";
-import { Lang, SEO } from "./data/seo";
+import { Lang } from "./data/seo";
+import { parseRoute, switchLangPath } from "./lib/routes";
 
 const CvModal = React.lazy(() => import("./components/CvModal"));
 
-export default function App({ initialLang = "fa" }: { initialLang?: Lang }) {
-  const [lang, setLang] = useState<Lang>(initialLang);
+export default function App({
+  initialLang = "fa",
+  initialPath,
+}: {
+  initialLang?: Lang;
+  initialPath?: string;
+}) {
+  const path = initialPath ?? (typeof window !== "undefined" ? window.location.pathname : "/");
+  const route = parseRoute(path);
+  const [lang, setLang] = useState<Lang>(route.kind === "missing" ? initialLang : route.lang);
 
   useRootScrollProgress();
 
   const [cvModalOpen, setCvModalOpen] = useState(false);
   const [showBackToTop, setShowBackToTop] = useState(false);
+  const isHome = route.kind === "home";
 
   useEffect(() => {
     if (typeof window !== "undefined") {
       const hash = window.location.hash;
       if (hash) {
-        // If loaded with a hash (e.g. #projects), scroll to target
         const checkTarget = () => {
           const el = document.querySelector(hash);
           if (el) {
@@ -52,8 +63,8 @@ export default function App({ initialLang = "fa" }: { initialLang?: Lang }) {
   const handleToggleLang = () => {
     const next: Lang = lang === "en" ? "fa" : "en";
     setLang(next);
-    // Each language has its own URL (`/` and `/en/`), matching the prerendered pages.
-    window.history.replaceState({}, "", SEO[next].path + window.location.hash);
+    const nextPath = switchLangPath(window.location.pathname, next);
+    window.history.replaceState({}, "", nextPath + window.location.hash);
   };
 
   useEffect(() => {
@@ -61,9 +72,23 @@ export default function App({ initialLang = "fa" }: { initialLang?: Lang }) {
     document.documentElement.dir = lang === "fa" ? "rtl" : "ltr";
   }, [lang]);
 
+  const seoPage =
+    route.kind === "project"
+      ? {
+          title: `${lang === "fa" && route.project.titleFa ? route.project.titleFa : route.project.title} | ${
+            lang === "fa" ? "محمدرضا صالحی" : "Mohammad Reza Salehi"
+          }`,
+          description:
+            lang === "fa" && route.project.descriptionFa
+              ? route.project.descriptionFa
+              : route.project.description,
+          path: route.path,
+        }
+      : undefined;
+
   return (
     <ToastProvider>
-      <SeoHead lang={lang} />
+      <SeoHead lang={lang} page={seoPage} />
       <div
         className={`page-canvas min-h-screen text-[#f6f0e6] antialiased selection:bg-[#e2a15c]/30 selection:text-[#f0c48a] overflow-x-hidden w-full relative ${
           lang === "fa" ? "font-vazirmatn" : ""
@@ -75,31 +100,39 @@ export default function App({ initialLang = "fa" }: { initialLang?: Lang }) {
           {lang === "fa" ? "رفتن به محتوا" : "Skip to content"}
         </a>
 
-        {/* Top Navbar */}
         <Navbar
           lang={lang}
           onToggleLang={handleToggleLang}
           onOpenCvModal={() => setCvModalOpen(true)}
+          home={!isHome}
+          path={path}
         />
 
-        {/* Main Sections */}
         <main id="main" className="pb-[calc(10rem+env(safe-area-inset-bottom))] lg:pb-0">
-          <Hero lang={lang} onOpenCvModal={() => setCvModalOpen(true)} />
-          <About lang={lang} />
-          <Skills lang={lang} />
-          <Experience lang={lang} />
-          <Projects lang={lang} />
-          <Footer lang={lang} onOpenCvModal={() => setCvModalOpen(true)} />
+          {route.kind === "project" ? (
+            <ProjectPage project={route.project} lang={lang} />
+          ) : route.kind === "missing" ? (
+            <MissingPage lang={lang} />
+          ) : (
+            <>
+              <Hero lang={lang} onOpenCvModal={() => setCvModalOpen(true)} />
+              <About lang={lang} />
+              <Skills lang={lang} />
+              <Experience lang={lang} />
+              <Projects lang={lang} />
+              <Footer lang={lang} onOpenCvModal={() => setCvModalOpen(true)} />
+            </>
+          )}
         </main>
 
-        {/* Mobile Floating Thumb Quick Navigation */}
         <MobileQuickBar
           lang={lang}
           onToggleLang={handleToggleLang}
           onOpenCvModal={() => setCvModalOpen(true)}
+          home={!isHome}
+          path={path}
         />
 
-        {/* Lazy-loaded Modals */}
         <React.Suspense fallback={null}>
           {cvModalOpen && (
             <CvModal
@@ -110,7 +143,6 @@ export default function App({ initialLang = "fa" }: { initialLang?: Lang }) {
           )}
         </React.Suspense>
 
-        {/* Floating Back to Top Button */}
         {showBackToTop && (
           <button
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}

@@ -3,6 +3,7 @@ import { Lang, SEO, SITE_URL } from "../data/seo";
 
 interface SeoHeadProps {
   lang: Lang;
+  page?: { title: string; description: string; path: string };
 }
 
 const setMeta = (nameOrProperty: string, value: string, isProperty = false) => {
@@ -17,21 +18,24 @@ const setMeta = (nameOrProperty: string, value: string, isProperty = false) => {
 };
 
 /** Keeps head tags in sync when the language is switched client-side (the static HTML is prerendered per language). */
-export default function SeoHead({ lang }: SeoHeadProps) {
+export default function SeoHead({ lang, page }: SeoHeadProps) {
   useEffect(() => {
-    const { title, description, keywords, path, locale, imageAlt } = SEO[lang];
+    const base = SEO[lang];
+    const title = page?.title ?? base.title;
+    const description = page?.description ?? base.description;
+    const path = page?.path ?? base.path;
     const url = `${SITE_URL}${path}`;
 
     document.title = title;
     setMeta("description", description);
-    setMeta("keywords", keywords);
+    setMeta("keywords", base.keywords);
     setMeta("og:title", title, true);
     setMeta("og:description", description, true);
     setMeta("og:url", url, true);
-    setMeta("og:locale", locale, true);
+    setMeta("og:locale", base.locale, true);
     setMeta("og:locale:alternate", SEO[lang === "fa" ? "en" : "fa"].locale, true);
-    setMeta("og:image:alt", imageAlt, true);
-    setMeta("twitter:image:alt", imageAlt);
+    setMeta("og:image:alt", base.imageAlt, true);
+    setMeta("twitter:image:alt", base.imageAlt);
     setMeta("twitter:title", title);
     setMeta("twitter:description", description);
 
@@ -40,7 +44,7 @@ export default function SeoHead({ lang }: SeoHeadProps) {
 
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "fa" ? "rtl" : "ltr";
-  }, [lang]);
+  }, [lang, page?.title, page?.description, page?.path]);
 
   return null;
 }

@@ -1,17 +1,21 @@
 import React, { useState, useEffect } from "react";
-import { SEO } from "../data/seo";
+import { homePath, switchLangPath } from "../lib/routes";
 import { Download, Globe, Menu, X } from "lucide-react";
 
 interface NavbarProps {
   lang: "en" | "fa";
   onToggleLang: () => void;
   onOpenCvModal: () => void;
+  home?: boolean;
+  path: string;
 }
 
 export default function Navbar({
   lang,
   onToggleLang,
   onOpenCvModal,
+  home = false,
+  path,
 }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -53,17 +57,23 @@ export default function Navbar({
     return () => observer.disconnect();
   }, []);
 
+  const prefix = home ? homePath(lang) : "";
   const navLinks = [
-    { href: "#about", index: "01", label: lang === "fa" ? "درباره من" : "About" },
-    { href: "#stack", index: "02", label: lang === "fa" ? "مهارت‌ها" : "Stack" },
-    { href: "#experience", index: "03", label: lang === "fa" ? "سوابق کاری" : "Experience" },
-    { href: "#projects", index: "04", label: lang === "fa" ? "پروژه‌ها" : "Projects" },
-    { href: "#contact", index: "05", label: lang === "fa" ? "تماس" : "Contact" },
+    { href: `${prefix}#about`, index: "01", label: lang === "fa" ? "درباره من" : "About" },
+    { href: `${prefix}#stack`, index: "02", label: lang === "fa" ? "مهارت‌ها" : "Stack" },
+    { href: `${prefix}#experience`, index: "03", label: lang === "fa" ? "سوابق کاری" : "Experience" },
+    { href: `${prefix}#projects`, index: "04", label: lang === "fa" ? "پروژه‌ها" : "Projects" },
+    { href: `${prefix}#contact`, index: "05", label: lang === "fa" ? "تماس" : "Contact" },
   ];
 
   const handleNavClick = (href: string) => {
     setMobileMenuOpen(false);
-    const el = document.querySelector(href);
+    if (home) {
+      window.location.href = href;
+      return;
+    }
+    const hash = href.includes("#") ? href.slice(href.indexOf("#")) : href;
+    const el = document.querySelector(hash);
     if (el) {
       el.scrollIntoView({ behavior: "smooth" });
     }
@@ -90,7 +100,13 @@ export default function Navbar({
         <button
           data-testid="nav-logo"
           dir="ltr"
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          onClick={() => {
+            if (home) {
+              window.location.href = homePath(lang);
+              return;
+            }
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }}
           className="font-mono text-xs sm:text-sm text-[#f6f0e6] hover:text-[#e2a15c] transition-all flex items-center gap-2 group min-h-[40px] px-2.5 sm:px-3 py-1.5 rounded-xl bg-white/[0.04] border border-[rgba(246,240,230,0.1)] hover:border-[#e2a15c]/40 hover:bg-[#e2a15c]/10 shadow-sm"
         >
           <span className="relative flex h-2 w-2">
@@ -121,7 +137,7 @@ export default function Navbar({
 
         <div className="flex items-center gap-2 sm:gap-2.5">
           <a
-            href={SEO[lang === "fa" ? "en" : "fa"].path}
+            href={switchLangPath(path, lang === "fa" ? "en" : "fa")}
             hrefLang={lang === "fa" ? "en" : "fa"}
             onClick={(e) => {
               if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;

@@ -1,19 +1,27 @@
 import React from "react";
-import { SEO } from "../data/seo";
+import { homePath, switchLangPath } from "../lib/routes";
 import { Download, Mail, Globe } from "lucide-react";
 
 interface MobileQuickBarProps {
   lang: "en" | "fa";
   onToggleLang: () => void;
   onOpenCvModal: () => void;
+  home?: boolean;
+  path: string;
 }
 
 export default function MobileQuickBar({
   lang,
   onToggleLang,
   onOpenCvModal,
+  home = false,
+  path,
 }: MobileQuickBarProps) {
   const scrollTo = (id: string) => {
+    if (home) {
+      window.location.href = `${homePath(lang)}${id}`;
+      return;
+    }
     const el = document.querySelector(id);
     if (el) {
       el.scrollIntoView({ behavior: "smooth" });
@@ -48,7 +56,7 @@ export default function MobileQuickBar({
         </button>
 
         <a
-          href={SEO[lang === "fa" ? "en" : "fa"].path}
+          href={switchLangPath(path, lang === "fa" ? "en" : "fa")}
           hrefLang={lang === "fa" ? "en" : "fa"}
           onClick={(e) => {
             if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { PROJECTS, ProjectItem } from "../data/resume";
+import { projectPath } from "../lib/routes";
 import SectionHeading from "./SectionHeading";
 import SpotlightCard from "./SpotlightCard";
 import SectionContainer, { SectionItem } from "./SectionContainer";
@@ -32,7 +33,10 @@ export default function Projects({ lang }: ProjectsProps) {
     };
   }, [activeProjectModal]);
 
-  const openProject = (proj: ProjectItem) => setActiveProjectModal(proj);
+  const openProject = (proj: ProjectItem) => {
+    window.location.href = projectPath(lang, proj.slug);
+  };
+  const quickView = (proj: ProjectItem) => setActiveProjectModal(proj);
 
   return (
     <SectionContainer
@@ -58,6 +62,7 @@ export default function Projects({ lang }: ProjectsProps) {
           lang={lang}
           startIndex={0}
           onOpen={openProject}
+          onQuickView={quickView}
           Arrow={Arrow}
           featured
         />
@@ -68,6 +73,7 @@ export default function Projects({ lang }: ProjectsProps) {
           lang={lang}
           startIndex={FEATURED_PROJECTS.length}
           onOpen={openProject}
+          onQuickView={quickView}
           Arrow={Arrow}
         />
 
@@ -76,6 +82,7 @@ export default function Projects({ lang }: ProjectsProps) {
           lang={lang}
           startIndex={RESUME_PROJECTS.length}
           onOpen={openProject}
+          onQuickView={quickView}
         />
 
         {activeProjectModal && typeof document !== "undefined" && document.body && createPortal(
@@ -185,6 +192,12 @@ export default function Projects({ lang }: ProjectsProps) {
               </div>
 
               <div className="pt-4 border-t border-[rgba(246,240,230,0.1)] flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-3">
+                <a
+                  href={projectPath(lang, activeProjectModal.slug)}
+                  className="btn-primary px-4 py-2.5 font-mono text-xs"
+                >
+                  {isFa ? "صفحه پروژه" : "Project page"}
+                </a>
                 {activeProjectModal.url ? (
                   <a
                     href={activeProjectModal.url}
@@ -240,6 +253,7 @@ function ProjectGroup({
   lang,
   startIndex,
   onOpen,
+  onQuickView,
   Arrow,
   featured = false,
 }: {
@@ -248,6 +262,7 @@ function ProjectGroup({
   lang: "en" | "fa";
   startIndex: number;
   onOpen: (proj: ProjectItem) => void;
+  onQuickView: (proj: ProjectItem) => void;
   Arrow: typeof ArrowRight;
   featured?: boolean;
 }) {
@@ -333,9 +348,21 @@ function ProjectGroup({
 
                   <div className="flex items-center justify-between gap-3 font-mono text-xs">
                     <span className="text-[#e2a15c] group-hover:text-[#f0c48a] flex items-center gap-1">
-                      <span>{isFa ? "مشاهده جزئیات" : "View details"}</span>
+                      <span>{isFa ? "صفحه پروژه" : "Project page"}</span>
                       <Arrow className={`w-3.5 h-3.5 transition-transform ${isFa ? "group-hover:-translate-x-1" : "group-hover:translate-x-1"}`} />
                     </span>
+
+                    <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onQuickView(proj);
+                      }}
+                      className="inline-flex items-center rounded-lg border border-[rgba(246,240,230,0.1)] bg-white/5 px-2.5 py-1.5 text-[#c4b8a8] hover:text-[#e2a15c] hover:border-[#e2a15c]/30 transition-colors min-h-[36px]"
+                    >
+                      {isFa ? "نمای سریع" : "Quick view"}
+                    </button>
 
                     {proj.url && (
                       <a
@@ -360,6 +387,7 @@ function ProjectGroup({
                         </span>
                       </a>
                     )}
+                    </div>
                   </div>
                 </div>
               </SpotlightCard>
@@ -376,11 +404,13 @@ function GithubGroup({
   lang,
   startIndex,
   onOpen,
+  onQuickView,
 }: {
   projects: ProjectItem[];
   lang: "en" | "fa";
   startIndex: number;
   onOpen: (proj: ProjectItem) => void;
+  onQuickView: (proj: ProjectItem) => void;
 }) {
   const isFa = lang === "fa";
 
@@ -427,19 +457,31 @@ function GithubGroup({
                       <span key={tag} className="tag">{tag}</span>
                     ))}
                   </div>
-                  {proj.url && (
-                    <a
-                      href={proj.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={(e) => e.stopPropagation()}
-                      aria-label={isFa ? "مشاهده در گیت‌هاب" : "View on GitHub"}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-[rgba(246,240,230,0.1)] bg-white/5 px-2.5 py-1.5 text-[#c4b8a8] hover:text-[#e2a15c] hover:border-[#e2a15c]/30 transition-colors min-h-[36px] shrink-0"
+                  <div className="flex items-center gap-2 shrink-0">
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onQuickView(proj);
+                      }}
+                      className="inline-flex items-center rounded-lg border border-[rgba(246,240,230,0.1)] bg-white/5 px-2.5 py-1.5 text-[#c4b8a8] hover:text-[#e2a15c] hover:border-[#e2a15c]/30 transition-colors min-h-[36px]"
                     >
-                      <ExternalLink className="w-3.5 h-3.5" />
-                      <span className="hidden sm:inline">GitHub</span>
-                    </a>
-                  )}
+                      {isFa ? "نمای سریع" : "Quick view"}
+                    </button>
+                    {proj.url && (
+                      <a
+                        href={proj.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        aria-label={isFa ? "مشاهده در گیت‌هاب" : "View on GitHub"}
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-[rgba(246,240,230,0.1)] bg-white/5 px-2.5 py-1.5 text-[#c4b8a8] hover:text-[#e2a15c] hover:border-[#e2a15c]/30 transition-colors min-h-[36px] shrink-0"
+                      >
+                        <ExternalLink className="w-3.5 h-3.5" />
+                        <span className="hidden sm:inline">GitHub</span>
+                      </a>
+                    )}
+                  </div>
                 </div>
               </div>
             </SectionItem>
