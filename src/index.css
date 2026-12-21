@@ -305,6 +305,7 @@ section[id], footer[id] { scroll-margin-top: 5.75rem; }
     scroll-margin-bottom: var(--mobile-dock-clearance);
   }
 
+  #hero,
   #about,
   #stack,
   #experience,
@@ -317,6 +318,7 @@ section[id], footer[id] { scroll-margin-top: 5.75rem; }
   main button,
   main input,
   main textarea,
+  #hero-graph,
   #about .grid > *,
   #stack .reveal,
   #experience .reveal,

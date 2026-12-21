@@ -118,16 +118,16 @@ export default function Footer({ lang, onOpenCvModal }: FooterProps) {
             </p>
 
             {/* Direct Email & Phone Action Buttons */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+            <div className="grid grid-cols-1 gap-3 pt-2">
               <button
                 onClick={copyEmail}
-                className="group w-full inline-flex items-center justify-between rounded-xl bg-[#e2a15c]/10 border border-[#e2a15c]/30 px-3.5 sm:px-4 py-3 sm:py-3.5 font-mono text-xs sm:text-sm text-[#f0c48a] hover:bg-[#e2a15c]/20 hover:border-[#e2a15c] transition-all duration-300 shadow-md active:scale-95 min-w-0"
+                className="group w-full inline-flex items-center justify-between gap-3 rounded-xl bg-[#e2a15c]/10 border border-[#e2a15c]/30 px-3.5 sm:px-4 py-3 sm:py-3.5 font-mono text-xs sm:text-sm text-[#f0c48a] hover:bg-[#e2a15c]/20 hover:border-[#e2a15c] transition-all duration-300 shadow-md active:scale-95 min-w-0"
               >
-                <span className="flex items-center gap-2 truncate min-w-0 me-1.5">
+                <span className="flex items-center gap-2 min-w-0">
                   <span className="inline-flex items-center justify-center transition-transform duration-300 ease-out group-hover:scale-125">
                     <Mail className="w-4 h-4 text-[#e2a15c] shrink-0" />
                   </span>
-                  <span className="font-semibold truncate text-xs sm:text-sm" dir="ltr">{PROFILE.email}</span>
+                  <span className="font-semibold text-xs sm:text-sm whitespace-nowrap" dir="ltr">{PROFILE.email}</span>
                 </span>
                 <span className="text-[10px] sm:text-[11px] px-2 py-0.5 rounded bg-[#e2a15c]/20 text-[#f0c48a] shrink-0 whitespace-nowrap">
                   {copiedEmail ? (lang === "fa" ? "کپی شد!" : "Copied!") : (lang === "fa" ? "کپی ایمیل" : "Copy")}
@@ -136,9 +136,9 @@ export default function Footer({ lang, onOpenCvModal }: FooterProps) {
 
               <button
                 onClick={copyPhone}
-                className="group w-full inline-flex items-center justify-between rounded-xl border border-[rgba(246,240,230,0.1)] bg-white/5 px-3.5 sm:px-4 py-3 sm:py-3.5 font-mono text-xs sm:text-sm text-[#c4b8a8] hover:border-[#e2a15c]/40 hover:text-[#e2a15c] transition-all duration-300 hover:bg-white/10 active:scale-95 min-w-0"
+                className="group w-full inline-flex items-center justify-between gap-3 rounded-xl border border-[rgba(246,240,230,0.1)] bg-white/5 px-3.5 sm:px-4 py-3 sm:py-3.5 font-mono text-xs sm:text-sm text-[#c4b8a8] hover:border-[#e2a15c]/40 hover:text-[#e2a15c] transition-all duration-300 hover:bg-white/10 active:scale-95 min-w-0"
               >
-                <span className="flex items-center gap-2 truncate min-w-0 me-1.5">
+                <span className="flex items-center gap-2 min-w-0">
                   <span className="inline-flex items-center justify-center transition-transform duration-300 ease-out group-hover:scale-125">
                     <Phone className="w-4 h-4 text-[#e2a15c] shrink-0" />
                   </span>

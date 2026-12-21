@@ -34,7 +34,7 @@ export default function Hero({ lang, onOpenCvModal }: HeroProps) {
       id="hero"
       data-testid="hero-section"
       onMouseMove={handleMouse}
-      className="relative min-h-[92vh] lg:min-h-[calc(100svh-3.875rem)] flex items-center overflow-hidden pt-24 pb-12 sm:pt-28 sm:pb-16 lg:pt-24 lg:pb-10"
+      className="relative min-h-[92vh] lg:min-h-[calc(100svh-3.875rem)] flex items-center overflow-hidden pt-24 pb-[calc(8.5rem+env(safe-area-inset-bottom))] sm:pt-28 sm:pb-16 lg:pt-24 lg:pb-10"
     >
       <div
         aria-hidden="true"
@@ -161,12 +161,16 @@ export default function Hero({ lang, onOpenCvModal }: HeroProps) {
             style={{ animationDelay: "0.2s" }}
             className="hero-rise relative z-10 rounded-[1.45rem] border border-[rgba(246,240,230,0.12)] bg-[#121014]/70 p-3 sm:p-3.5 shadow-2xl"
           >
-            <div className="mb-2 px-1">
+            <div
+              id="hero-graph"
+              data-testid="hero-graph"
+              className="mb-2 px-1 scroll-mt-24"
+            >
               <div className="mb-1 flex items-center justify-between gap-3 font-mono text-[10px] tracking-[0.18em] uppercase text-[#8f8478]" dir="ltr">
                 <span>agent graph</span>
                 <span className="text-[#8fcfc4]">trace</span>
               </div>
-              <AgentGraph className="w-full h-auto max-h-[132px] sm:max-h-[148px]" />
+              <AgentGraph className="w-full h-auto" />
             </div>
             <Terminal onOpenCvModal={onOpenCvModal} lang={lang} />
           </div>
