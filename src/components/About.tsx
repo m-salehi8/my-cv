@@ -21,38 +21,32 @@ export default function About({ lang }: AboutProps) {
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-          {/* Left Column: Narrative & Stats */}
           <SectionItem className="lg:col-span-7 space-y-5">
-            <p className="text-slate-200 text-base sm:text-lg leading-8">
+            <p className="text-[#f6f0e6] text-base sm:text-lg leading-8">
               {lang === "fa" ? PROFILE.aboutStoryFa : PROFILE.aboutStory}
             </p>
 
-            <p className="text-slate-300 text-sm sm:text-base leading-7">
+            <p className="text-[#c4b8a8] text-sm sm:text-base leading-7">
               {lang === "fa" ? PROFILE.summary2Fa : PROFILE.summary2}
             </p>
 
-            {/* Stats Counter Cards with Spotlight */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 pt-2 items-stretch">
-              {STATS.map((s, i) => (
-                <SectionItem key={s.testid} index={i} className="h-full">
-                  <SpotlightCard className="h-full p-4 text-center flex flex-col justify-center items-center min-h-[96px]">
-                    <div className="font-display font-extrabold text-2xl sm:text-3xl text-emerald-400" dir="ltr">
-                      {s.value}
-                    </div>
-                    <div className={`mt-1.5 text-[11px] text-slate-300 leading-snug ${lang === "fa" ? "" : "font-mono uppercase tracking-wider"}`}>
-                      {lang === "fa" ? s.labelFa : s.label}
-                    </div>
-                  </SpotlightCard>
-                </SectionItem>
+            <div className="stat-rail pt-0">
+              {STATS.map((s) => (
+                <div key={s.testid} data-testid={s.testid}>
+                  <div className="font-display font-semibold text-2xl sm:text-[1.85rem] text-[#e2a15c]" dir="ltr">
+                    {s.value}
+                  </div>
+                  <div className={`mt-1.5 text-[11px] text-[#c4b8a8] leading-snug ${lang === "fa" ? "" : "font-mono uppercase tracking-wider"}`}>
+                    {lang === "fa" ? s.labelFa : s.label}
+                  </div>
+                </div>
               ))}
             </div>
           </SectionItem>
 
-          {/* Right Column: Profile Card with Photo and Spotlight */}
           <SectionItem className="lg:col-span-5">
             <SpotlightCard className="p-3 sm:p-4">
-              {/* Photo frame */}
-              <div className="relative overflow-hidden rounded-xl bg-slate-900 border border-white/10 shadow-2xl">
+              <div className="photo-frame relative overflow-hidden rounded-xl bg-[#121014] border border-[rgba(246,240,230,0.1)] shadow-2xl">
                 <picture>
                   <source srcSet="/profile.webp" type="image/webp" />
                   <img
@@ -71,20 +65,18 @@ export default function About({ lang }: AboutProps) {
                   />
                 </picture>
 
-                {/* Gradient overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0A0E17] via-transparent to-transparent opacity-85" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#09080a] via-transparent to-transparent opacity-90" />
 
-                {/* Overlay info */}
                 <div className="absolute bottom-4 inset-x-4 space-y-2">
-                  <div className="flex items-center gap-2 text-xs font-mono text-emerald-300 bg-[#0A0E17]/85 backdrop-blur-md px-3 py-1.5 rounded-lg border border-white/10 w-fit">
+                  <div className="flex items-center gap-2 text-xs font-mono text-[#e2a15c] bg-[#09080a]/85 backdrop-blur-md px-3 py-1.5 rounded-lg border border-[rgba(246,240,230,0.1)] w-fit">
                     <MapPin className="w-3.5 h-3.5" />
                     <span dir="ltr">{PROFILE.location}</span>
                   </div>
 
-                  <div className="text-white font-display font-bold text-lg leading-tight">
+                  <div className="text-[#f6f0e6] font-display font-semibold text-lg leading-tight">
                     {PROFILE.fullName}
                   </div>
-                  <div className="text-emerald-300 font-mono text-xs leading-relaxed" dir="ltr">
+                  <div className="text-[#e2a15c] font-mono text-xs leading-relaxed" dir="ltr">
                     {PROFILE.role.split(" — ").map((part) => (
                       <span key={part} className="block">
                         {part}
@@ -94,28 +86,27 @@ export default function About({ lang }: AboutProps) {
                 </div>
               </div>
 
-              {/* Contact pills below photo */}
-              <div className="mt-4 pt-3 border-t border-white/10 flex flex-col gap-2 font-mono text-xs text-slate-200">
+              <div className="mt-4 pt-3 border-t border-[rgba(246,240,230,0.1)] flex flex-col gap-2 font-mono text-xs text-[#f6f0e6]">
                 <a
                   href={`mailto:${PROFILE.email}`}
-                  className="flex items-center justify-between gap-3 min-h-[44px] px-3 py-2 rounded-lg bg-white/5 hover:bg-emerald-500/10 hover:text-emerald-300 transition-colors"
+                  className="flex items-center justify-between gap-3 min-h-[44px] px-3 py-2 rounded-lg bg-white/5 hover:bg-[#e2a15c]/10 hover:text-[#e2a15c] transition-colors"
                 >
-                  <span className="flex items-center gap-2 truncate text-slate-200 hover:text-emerald-300">
-                    <Mail className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                  <span className="flex items-center gap-2 truncate">
+                    <Mail className="w-3.5 h-3.5 text-[#e2a15c] shrink-0" />
                     <span className="truncate" dir="ltr">{PROFILE.email}</span>
                   </span>
-                  <span className="text-[10px] text-emerald-400 font-semibold shrink-0">EMAIL</span>
+                  <span className="text-[10px] text-[#e2a15c] font-semibold shrink-0">EMAIL</span>
                 </a>
 
                 <a
                   href={PROFILE.phoneHref}
-                  className="flex items-center justify-between gap-3 min-h-[44px] px-3 py-2 rounded-lg bg-white/5 hover:bg-emerald-500/10 hover:text-emerald-300 transition-colors"
+                  className="flex items-center justify-between gap-3 min-h-[44px] px-3 py-2 rounded-lg bg-white/5 hover:bg-[#e2a15c]/10 hover:text-[#e2a15c] transition-colors"
                 >
                   <span className="flex items-center gap-2">
-                    <Phone className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                    <Phone className="w-3.5 h-3.5 text-[#e2a15c] shrink-0" />
                     <bdi dir="ltr" className="ltr-num">{PROFILE.phone}</bdi>
                   </span>
-                  <span className="text-[10px] text-emerald-400 font-semibold shrink-0">CALL</span>
+                  <span className="text-[10px] text-[#e2a15c] font-semibold shrink-0">CALL</span>
                 </a>
               </div>
             </SpotlightCard>

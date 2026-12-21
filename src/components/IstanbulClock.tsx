@@ -14,7 +14,7 @@ export default function IstanbulClock({ lang }: { lang: "en" | "fa" }) {
   }, []);
 
   return (
-    <span className="font-mono text-[11px] text-slate-300 tabular-nums" dir="ltr" title="Asia/Tehran">
+    <span className="font-mono text-[11px] text-[#c4b8a8] tabular-nums" dir="ltr" title="Asia/Tehran">
       {lang === "fa" ? "تهران" : "Tehran"} {time || "--:--"}
     </span>
   );

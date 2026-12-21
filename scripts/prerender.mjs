@@ -28,7 +28,7 @@ try {
 
   // The face that paints the headline in each language; preloading it avoids a late font swap.
   const assets = fs.readdirSync(path.join(dist, 'assets'));
-  const fontFor = { fa: /^vazirmatn-arabic-wght-normal-.*\.woff2$/, en: /^outfit-latin-wght-normal-.*\.woff2$/ };
+  const fontFor = { fa: /^vazirmatn-arabic-wght-normal-.*\.woff2$/, en: /^fraunces-latin-wght-normal-.*\.woff2$/ };
 
   for (const lang of ['fa', 'en']) {
     const meta = SEO[lang];

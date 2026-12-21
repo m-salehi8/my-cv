@@ -81,11 +81,11 @@ export default function TerminalTyping({
       data-testid="hero-terminal-typing"
       className={`flex w-full max-w-full items-start gap-2 font-mono text-xs sm:text-sm tracking-wider ${className}`}
     >
-      <span className="text-emerald-400 font-bold select-none shrink-0 leading-6">{prefix}</span>
-      <span className="text-slate-100 font-semibold break-words leading-6">{currentText}</span>
+      <span className="text-[#e2a15c] font-bold select-none shrink-0 leading-6">{prefix}</span>
+      <span className="text-[#f6f0e6] font-semibold break-words leading-6">{currentText}</span>
       <span
         aria-hidden="true"
-        className="inline-block w-2 sm:w-2.5 h-4 mt-1 bg-emerald-400 animate-pulse ms-0.5 shrink-0"
+        className="inline-block w-2 sm:w-2.5 h-4 mt-1 bg-[#e2a15c] animate-pulse ms-0.5 shrink-0"
       />
     </div>
   );
