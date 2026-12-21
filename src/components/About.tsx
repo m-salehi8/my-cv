@@ -11,7 +11,7 @@ interface AboutProps {
 
 export default function About({ lang }: AboutProps) {
   return (
-    <SectionContainer id="about" dataTestId="about-section" className="py-24 sm:py-32 relative">
+    <SectionContainer id="about" dataTestId="about-section" className="py-20 sm:py-28 relative">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
           route="/about"
@@ -20,26 +20,26 @@ export default function About({ lang }: AboutProps) {
           testid="about-heading"
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Left Column: Narrative & Stats */}
-          <SectionItem className="lg:col-span-7 space-y-6">
-            <p className="text-slate-300 text-base sm:text-lg leading-relaxed">
+          <SectionItem className="lg:col-span-7 space-y-5">
+            <p className="text-slate-200 text-base sm:text-lg leading-8">
               {lang === "fa" ? PROFILE.aboutStoryFa : PROFILE.aboutStory}
             </p>
 
-            <p className="text-slate-400 text-sm sm:text-base leading-relaxed">
+            <p className="text-slate-300 text-sm sm:text-base leading-7">
               {lang === "fa" ? PROFILE.summary2Fa : PROFILE.summary2}
             </p>
 
             {/* Stats Counter Cards with Spotlight */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-2 items-stretch">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 pt-2 items-stretch">
               {STATS.map((s, i) => (
                 <SectionItem key={s.testid} index={i} className="h-full">
-                  <SpotlightCard className="h-full p-4 text-center flex flex-col justify-center items-center">
-                    <div className="font-display font-extrabold text-2xl sm:text-3xl text-emerald-400">
+                  <SpotlightCard className="h-full p-4 text-center flex flex-col justify-center items-center min-h-[96px]">
+                    <div className="font-display font-extrabold text-2xl sm:text-3xl text-emerald-400" dir="ltr">
                       {s.value}
                     </div>
-                    <div className="mt-1 font-mono text-[11px] text-slate-400 uppercase tracking-wider leading-tight">
+                    <div className={`mt-1.5 text-[11px] text-slate-300 leading-snug ${lang === "fa" ? "" : "font-mono uppercase tracking-wider"}`}>
                       {lang === "fa" ? s.labelFa : s.label}
                     </div>
                   </SpotlightCard>
@@ -75,43 +75,47 @@ export default function About({ lang }: AboutProps) {
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0A0E17] via-transparent to-transparent opacity-85" />
 
                 {/* Overlay info */}
-                <div className="absolute bottom-4 left-4 right-4 space-y-2">
-                  <div className="flex items-center gap-2 text-xs font-mono text-emerald-400 bg-[#0A0E17]/80 backdrop-blur-md px-3 py-1.5 rounded-lg border border-white/10 w-fit">
+                <div className="absolute bottom-4 inset-x-4 space-y-2">
+                  <div className="flex items-center gap-2 text-xs font-mono text-emerald-300 bg-[#0A0E17]/85 backdrop-blur-md px-3 py-1.5 rounded-lg border border-white/10 w-fit">
                     <MapPin className="w-3.5 h-3.5" />
-                    <span>{PROFILE.location}</span>
+                    <span dir="ltr">{PROFILE.location}</span>
                   </div>
 
                   <div className="text-white font-display font-bold text-lg leading-tight">
                     {PROFILE.fullName}
                   </div>
-                  <div className="text-emerald-400 font-mono text-xs">
-                    {PROFILE.role}
+                  <div className="text-emerald-300 font-mono text-xs leading-relaxed" dir="ltr">
+                    {PROFILE.role.split(" — ").map((part) => (
+                      <span key={part} className="block">
+                        {part}
+                      </span>
+                    ))}
                   </div>
                 </div>
               </div>
 
               {/* Contact pills below photo */}
-              <div className="mt-4 pt-3 border-t border-white/10 flex flex-col gap-2 font-mono text-xs text-slate-300">
+              <div className="mt-4 pt-3 border-t border-white/10 flex flex-col gap-2 font-mono text-xs text-slate-200">
                 <a
                   href={`mailto:${PROFILE.email}`}
-                  className="flex items-center justify-between p-2 rounded-lg bg-white/5 hover:bg-emerald-500/10 hover:text-emerald-300 transition-colors"
+                  className="flex items-center justify-between gap-3 min-h-[44px] px-3 py-2 rounded-lg bg-white/5 hover:bg-emerald-500/10 hover:text-emerald-300 transition-colors"
                 >
-                  <span className="flex items-center gap-2 truncate text-slate-300 hover:text-emerald-300">
-                    <Mail className="w-3.5 h-3.5 text-emerald-400" />
-                    <span className="truncate">{PROFILE.email}</span>
+                  <span className="flex items-center gap-2 truncate text-slate-200 hover:text-emerald-300">
+                    <Mail className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                    <span className="truncate" dir="ltr">{PROFILE.email}</span>
                   </span>
-                  <span className="text-[10px] text-emerald-400 font-semibold">EMAIL</span>
+                  <span className="text-[10px] text-emerald-400 font-semibold shrink-0">EMAIL</span>
                 </a>
 
                 <a
                   href={PROFILE.phoneHref}
-                  className="flex items-center justify-between p-2 rounded-lg bg-white/5 hover:bg-emerald-500/10 hover:text-emerald-300 transition-colors"
+                  className="flex items-center justify-between gap-3 min-h-[44px] px-3 py-2 rounded-lg bg-white/5 hover:bg-emerald-500/10 hover:text-emerald-300 transition-colors"
                 >
                   <span className="flex items-center gap-2">
-                    <Phone className="w-3.5 h-3.5 text-emerald-400" />
-                    <span>{PROFILE.phone}</span>
+                    <Phone className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                    <bdi dir="ltr" className="ltr-num">{PROFILE.phone}</bdi>
                   </span>
-                  <span className="text-[10px] text-emerald-400 font-semibold">CALL</span>
+                  <span className="text-[10px] text-emerald-400 font-semibold shrink-0">CALL</span>
                 </a>
               </div>
             </SpotlightCard>

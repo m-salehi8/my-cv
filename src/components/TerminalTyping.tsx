@@ -25,10 +25,32 @@ export default function TerminalTyping({
   className = "",
 }: TerminalTypingProps) {
   const [phraseIndex, setPhraseIndex] = useState(0);
-  const [currentText, setCurrentText] = useState("");
+  const [currentText, setCurrentText] = useState(phrases[0] ?? "");
   const [isDeleting, setIsDeleting] = useState(false);
+  const [animate, setAnimate] = useState(false);
 
   useEffect(() => {
+    const media = window.matchMedia("(max-width: 639px), (prefers-reduced-motion: reduce)");
+    const sync = () => setAnimate(!media.matches);
+    sync();
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, []);
+
+  useEffect(() => {
+    setCurrentText(phrases[0] ?? "");
+    setIsDeleting(false);
+    setPhraseIndex(0);
+  }, [phrases.join("\n")]);
+
+  useEffect(() => {
+    if (!animate) {
+      setCurrentText(phrases[0] ?? "");
+      setIsDeleting(false);
+      setPhraseIndex(0);
+      return;
+    }
+
     const fullPhrase = phrases[phraseIndex % phrases.length];
 
     if (!isDeleting && currentText === fullPhrase) {
@@ -52,18 +74,18 @@ export default function TerminalTyping({
     }, speed);
 
     return () => clearTimeout(timeout);
-  }, [currentText, isDeleting, phraseIndex, phrases, pauseTime, typingSpeed, deletingSpeed]);
+  }, [animate, currentText, isDeleting, phraseIndex, phrases, pauseTime, typingSpeed, deletingSpeed]);
 
   return (
     <div
       data-testid="hero-terminal-typing"
-      className={`inline-flex items-center gap-2 font-mono text-xs sm:text-sm tracking-wider ${className}`}
+      className={`flex w-full max-w-full items-start gap-2 font-mono text-xs sm:text-sm tracking-wider ${className}`}
     >
-      <span className="text-emerald-400 font-bold select-none">{prefix}</span>
-      <span className="text-slate-200 font-semibold">{currentText}</span>
+      <span className="text-emerald-400 font-bold select-none shrink-0 leading-6">{prefix}</span>
+      <span className="text-slate-100 font-semibold break-words leading-6">{currentText}</span>
       <span
         aria-hidden="true"
-        className="inline-block w-2 sm:w-2.5 h-4 bg-emerald-400 animate-pulse ml-0.5"
+        className="inline-block w-2 sm:w-2.5 h-4 mt-1 bg-emerald-400 animate-pulse ms-0.5 shrink-0"
       />
     </div>
   );
