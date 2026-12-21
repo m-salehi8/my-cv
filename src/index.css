@@ -14,10 +14,11 @@
     width: 100%;
     -webkit-text-size-adjust: 100%;
     scroll-padding-bottom: 0;
+    --mobile-dock-clearance: calc(7.75rem + env(safe-area-inset-bottom));
   }
 
   @media (max-width: 1023px) {
-    html { scroll-padding-bottom: calc(6.5rem + env(safe-area-inset-bottom)); }
+    html { scroll-padding-bottom: var(--mobile-dock-clearance); }
   }
 
   body {
@@ -169,7 +170,30 @@ bdi[dir="ltr"] {
 section[id], footer[id] { scroll-margin-top: 5.75rem; }
 
 @media (max-width: 1023px) {
-  section[id], footer[id] { scroll-margin-top: 5.25rem; }
+  section[id], footer[id] {
+    scroll-margin-top: 5.25rem;
+    scroll-margin-bottom: var(--mobile-dock-clearance);
+  }
+
+  /* Leave room so the last card, stat, or contact control in a section can sit above the dock. */
+  #about,
+  #stack,
+  #experience,
+  #projects,
+  #contact {
+    padding-bottom: var(--mobile-dock-clearance);
+  }
+
+  main a,
+  main button,
+  main input,
+  main textarea,
+  #about .grid > *,
+  #stack .reveal,
+  #experience .reveal,
+  #projects .reveal {
+    scroll-margin-bottom: var(--mobile-dock-clearance);
+  }
 }
 
 /* Skip layout/paint work for sections that are far off-screen. */

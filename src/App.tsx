@@ -82,7 +82,7 @@ export default function App({ initialLang = "fa" }: { initialLang?: Lang }) {
         />
 
         {/* Main Sections */}
-        <main id="main" className="pb-[calc(8.5rem+env(safe-area-inset-bottom))] lg:pb-0">
+        <main id="main" className="pb-[calc(10rem+env(safe-area-inset-bottom))] lg:pb-0">
           <Hero lang={lang} onOpenCvModal={() => setCvModalOpen(true)} />
           <About lang={lang} />
           <Skills lang={lang} />
