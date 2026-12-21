@@ -6,6 +6,7 @@ export interface ArchCopy {
 export interface ArchNode {
   id: string;
   label: ArchCopy;
+  short: ArchCopy;
   detail: ArchCopy;
   /** Grid column on the isometric plate (0-based). */
   col: number;
@@ -42,6 +43,7 @@ export const ARCHITECTURES: ProjectArchitecture[] = [
         col: 0,
         row: 1,
         label: { en: "Excel · CSV · DB", fa: "Excel · CSV · پایگاه" },
+        short: { en: "Sources", fa: "منابع" },
         detail: {
           en: "Natural-language questions over Excel, CSV and relational databases.",
           fa: "پرسش‌های زبان طبیعی روی Excel، CSV و پایگاه‌های رابطه‌ای.",
@@ -52,6 +54,7 @@ export const ARCHITECTURES: ProjectArchitecture[] = [
         col: 1,
         row: 1,
         label: { en: "Table detection", fa: "تشخیص جدول" },
+        short: { en: "Tables", fa: "جدول" },
         detail: {
           en: "Automatic table detection across multi-sheet workbooks.",
           fa: "تشخیص خودکار جدول در کارپوشه‌های چندبرگی.",
@@ -62,6 +65,7 @@ export const ARCHITECTURES: ProjectArchitecture[] = [
         col: 2,
         row: 1,
         label: { en: "Pandas / Django", fa: "Pandas / Django" },
+        short: { en: "Pandas", fa: "Pandas" },
         detail: {
           en: "Deterministic statistical computation is isolated in Pandas/Django, with Jalali calendar time-series support.",
           fa: "محاسبه آماری قطعی در Pandas/Django جدا شده و سری زمانی تقویم جلالی پشتیبانی می‌شود.",
@@ -72,6 +76,7 @@ export const ARCHITECTURES: ProjectArchitecture[] = [
         col: 2,
         row: 0,
         label: { en: "LLM · JSON specs", fa: "مدل زبانی · JSON" },
+        short: { en: "LLM", fa: "JSON" },
         detail: {
           en: "The LLM only emits JSON chart specifications.",
           fa: "مدل زبانی فقط مشخصات نمودار به‌صورت JSON تولید می‌کند.",
@@ -82,6 +87,7 @@ export const ARCHITECTURES: ProjectArchitecture[] = [
         col: 3,
         row: 1,
         label: { en: "Vue 3 dashboards", fa: "داشبورد Vue 3" },
+        short: { en: "Vue 3", fa: "Vue 3" },
         detail: {
           en: "Interactive dashboards and reports.",
           fa: "داشبورد و گزارش تعاملی.",
@@ -92,6 +98,7 @@ export const ARCHITECTURES: ProjectArchitecture[] = [
         col: 2,
         row: 2,
         label: { en: "PostgreSQL · RBAC", fa: "PostgreSQL · RBAC" },
+        short: { en: "PG · RBAC", fa: "PG · RBAC" },
         detail: {
           en: "PostgreSQL storage with RBAC.",
           fa: "ذخیره PostgreSQL همراه با RBAC.",
@@ -102,6 +109,7 @@ export const ARCHITECTURES: ProjectArchitecture[] = [
         col: 3,
         row: 2,
         label: { en: "Docker", fa: "Docker" },
+        short: { en: "Docker", fa: "Docker" },
         detail: {
           en: "Containerised deployment.",
           fa: "استقرار کانتینری.",
@@ -130,6 +138,7 @@ export const ARCHITECTURES: ProjectArchitecture[] = [
         col: 0,
         row: 1,
         label: { en: "Dual-mode editor", fa: "ویرایشگر دو حالته" },
+        short: { en: "Editor", fa: "ویرایشگر" },
         detail: {
           en: "Author automations visually as a node graph or as a linear task list.",
           fa: "ساخت اتوماسیون به‌صورت گراف نود یا فهرست خطی تسک.",
@@ -140,6 +149,7 @@ export const ARCHITECTURES: ProjectArchitecture[] = [
         col: 1,
         row: 0,
         label: { en: "React Flow", fa: "React Flow" },
+        short: { en: "Flow", fa: "گراف" },
         detail: {
           en: "Automatic graph layout and live task-status visualisation.",
           fa: "چیدمان خودکار گراف و نمایش زنده وضعیت تسک.",
@@ -150,6 +160,7 @@ export const ARCHITECTURES: ProjectArchitecture[] = [
         col: 2,
         row: 1,
         label: { en: "FastAPI engine", fa: "موتور FastAPI" },
+        short: { en: "FastAPI", fa: "FastAPI" },
         detail: {
           en: "Asynchronous execution: independent tasks run concurrently while DAG dependency constraints are enforced.",
           fa: "اجرای ناهمگام: تسک‌های مستقل هم‌زمان اجرا می‌شوند و قید وابستگی DAG رعایت می‌شود.",
@@ -160,6 +171,7 @@ export const ARCHITECTURES: ProjectArchitecture[] = [
         col: 2,
         row: 2,
         label: { en: "PostgreSQL", fa: "PostgreSQL" },
+        short: { en: "PG", fa: "PG" },
         detail: {
           en: "Optimised execution queries and schema migrations.",
           fa: "کوئری‌های اجرا و مهاجرت اسکیما بهینه‌سازی شده‌اند.",
@@ -170,6 +182,7 @@ export const ARCHITECTURES: ProjectArchitecture[] = [
         col: 3,
         row: 1,
         label: { en: "Docker", fa: "Docker" },
+        short: { en: "Docker", fa: "Docker" },
         detail: {
           en: "Containerised with Docker.",
           fa: "استقرار با Docker.",
@@ -196,6 +209,7 @@ export const ARCHITECTURES: ProjectArchitecture[] = [
         col: 0,
         row: 0,
         label: { en: "Transfermarkt", fa: "Transfermarkt" },
+        short: { en: "TM", fa: "TM" },
         detail: {
           en: "One of the two match sources.",
           fa: "یکی از دو منبع مسابقه.",
@@ -206,6 +220,7 @@ export const ARCHITECTURES: ProjectArchitecture[] = [
         col: 0,
         row: 2,
         label: { en: "FotMob", fa: "FotMob" },
+        short: { en: "FotMob", fa: "FotMob" },
         detail: {
           en: "The second match source.",
           fa: "منبع دوم مسابقه.",
@@ -213,9 +228,10 @@ export const ARCHITECTURES: ProjectArchitecture[] = [
       },
       {
         id: "crawl",
-        col: 1,
+        col: 2,
         row: 1,
         label: { en: "Scrapy crawlers", fa: "خزنده Scrapy" },
+        short: { en: "Scrapy", fa: "Scrapy" },
         detail: {
           en: "Distributed Scrapy crawlers with request queues and proxy rotation.",
           fa: "خزنده‌های توزیع‌شده Scrapy با صف درخواست و چرخش پروکسی.",
@@ -223,9 +239,10 @@ export const ARCHITECTURES: ProjectArchitecture[] = [
       },
       {
         id: "index",
-        col: 2,
+        col: 3,
         row: 1,
         label: { en: "~500K matches", fa: "حدود ۵۰۰ هزار مسابقه" },
+        short: { en: "~500K", fa: "۵۰۰هزار" },
         detail: {
           en: "Crawled and indexed around 500,000 football matches.",
           fa: "خزش و نمایه‌سازی حدود ۵۰۰ هزار مسابقه فوتبال.",
@@ -233,9 +250,10 @@ export const ARCHITECTURES: ProjectArchitecture[] = [
       },
       {
         id: "etl",
-        col: 3,
+        col: 4,
         row: 1,
         label: { en: "ETL", fa: "ETL" },
+        short: { en: "ETL", fa: "ETL" },
         detail: {
           en: "ETL into structured datasets.",
           fa: "ETL به مجموعه‌داده‌های ساخت‌یافته.",
@@ -243,9 +261,10 @@ export const ARCHITECTURES: ProjectArchitecture[] = [
       },
       {
         id: "use",
-        col: 4,
+        col: 5,
         row: 1,
         label: { en: "Analytics · ML", fa: "تحلیل · آموزش مدل" },
+        short: { en: "ML", fa: "مدل" },
         detail: {
           en: "Structured datasets for analytics and ML training.",
           fa: "مجموعه‌داده‌های ساخت‌یافته برای تحلیل و آموزش مدل.",
@@ -272,6 +291,7 @@ export const ARCHITECTURES: ProjectArchitecture[] = [
         col: 0,
         row: 1,
         label: { en: "Local retailers", fa: "خرده‌فروشان محلی" },
+        short: { en: "Shops", fa: "فروشگاه" },
         detail: {
           en: "Local online retailers.",
           fa: "خرده‌فروشان آنلاین محلی.",
@@ -282,6 +302,7 @@ export const ARCHITECTURES: ProjectArchitecture[] = [
         col: 1,
         row: 1,
         label: { en: "Inventory crawlers", fa: "خزنده پایش موجودی" },
+        short: { en: "Crawl", fa: "خزنده" },
         detail: {
           en: "Inventory-monitoring crawlers.",
           fa: "خزنده‌های پایش موجودی.",
@@ -292,6 +313,7 @@ export const ARCHITECTURES: ProjectArchitecture[] = [
         col: 2,
         row: 1,
         label: { en: "Backend", fa: "بک‌اند" },
+        short: { en: "Backend", fa: "بک‌اند" },
         detail: {
           en: "Backend architecture for the assistant.",
           fa: "معماری بک‌اند دستیار.",
@@ -302,6 +324,7 @@ export const ARCHITECTURES: ProjectArchitecture[] = [
         col: 3,
         row: 1,
         label: { en: "Product data", fa: "داده محصول" },
+        short: { en: "Data", fa: "داده" },
         detail: {
           en: "Structured product data.",
           fa: "داده ساخت‌یافته محصول.",
@@ -312,6 +335,7 @@ export const ARCHITECTURES: ProjectArchitecture[] = [
         col: 4,
         row: 1,
         label: { en: "AI model ingest", fa: "ورود به مدل" },
+        short: { en: "Model", fa: "مدل" },
         detail: {
           en: "Product data prepared for AI model ingestion.",
           fa: "داده محصول آماده‌شده برای ورود به مدل هوش مصنوعی.",

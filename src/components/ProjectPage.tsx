@@ -26,7 +26,7 @@ export default function ProjectPage({ project, lang }: ProjectPageProps) {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <a
           href={`${homePath(lang)}#projects`}
-          className="inline-flex items-center gap-2 font-mono text-xs text-[#e2a15c] hover:text-[#f0c48a] min-h-[44px]"
+          className="project-back inline-flex items-center gap-2 font-mono text-xs text-[#e2a15c] hover:text-[#f0c48a] min-h-[44px]"
         >
           <Back className="w-4 h-4" />
           <span>{isFa ? "بازگشت به پروژه‌ها" : "Back to projects"}</span>

@@ -24,6 +24,7 @@ export default function ArchitectureDiagram({ architecture, lang }: Architecture
   const [step, setStep] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [reduced, setReduced] = useState(false);
+  const [compact, setCompact] = useState(false);
 
   const order = useMemo(() => architecture.nodes.map((node) => node.id), [architecture.nodes]);
   const activeId = order[Math.min(step, order.length - 1)];
@@ -42,11 +43,19 @@ export default function ArchitectureDiagram({ architecture, lang }: Architecture
   }, [architecture.nodes]);
 
   useEffect(() => {
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => setReduced(media.matches);
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const mobile = window.matchMedia("(max-width: 639px)");
+    const sync = () => {
+      setReduced(motion.matches);
+      setCompact(mobile.matches);
+    };
     sync();
-    media.addEventListener("change", sync);
-    return () => media.removeEventListener("change", sync);
+    motion.addEventListener("change", sync);
+    mobile.addEventListener("change", sync);
+    return () => {
+      motion.removeEventListener("change", sync);
+      mobile.removeEventListener("change", sync);
+    };
   }, []);
 
   useEffect(() => {
@@ -69,6 +78,22 @@ export default function ArchitectureDiagram({ architecture, lang }: Architecture
   };
 
   const reached = (id: string) => order.indexOf(id) <= step;
+
+  const selectNode = (index: number) => {
+    setPlaying(false);
+    setStep(index);
+    const legend = document.getElementById(`arch-step-${architecture.slug}-${index}`);
+    legend?.scrollIntoView({ block: "nearest", behavior: reduced ? "auto" : "smooth" });
+  };
+
+  const edgePath = (ax: number, ay: number, bx: number, by: number) => {
+    const mx = (ax + bx) / 2;
+    const my = (ay + by) / 2;
+    const dx = bx - ax;
+    const dy = by - ay;
+    const curve = Math.abs(dy) < 1 || Math.abs(dx) < 1 ? 18 : 10;
+    return `M${ax} ${ay} Q ${mx - dy * 0.08} ${my + curve} ${bx} ${by}`;
+  };
 
   return (
     <section
@@ -142,13 +167,14 @@ export default function ArchitectureDiagram({ architecture, lang }: Architecture
             const a = iso(from.col, from.row);
             const b = iso(to.col, to.row);
             const live = reached(edge.from) && reached(edge.to);
+            const path = edgePath(a.x, a.y, b.x, b.y);
             return (
               <g key={`${edge.from}-${edge.to}`}>
                 <path
                   className={`arch-edge ${live ? "is-live" : ""}`}
-                  d={`M${a.x} ${a.y} L${b.x} ${b.y}`}
+                  d={path}
                   stroke={`url(#arch-edge-${architecture.slug})`}
-                  strokeWidth={live ? 2.2 : 1.2}
+                  strokeWidth={live ? 2.4 : 1.4}
                   fill="none"
                 />
                 {live && !reduced && (
@@ -156,7 +182,7 @@ export default function ArchitectureDiagram({ architecture, lang }: Architecture
                     <animateMotion
                       dur="1.8s"
                       repeatCount="indefinite"
-                      path={`M${a.x} ${a.y} L${b.x} ${b.y}`}
+                      path={path}
                     />
                   </circle>
                 )}
@@ -164,25 +190,38 @@ export default function ArchitectureDiagram({ architecture, lang }: Architecture
             );
           })}
 
-          {architecture.nodes.map((node) => {
+          {architecture.nodes.map((node, index) => {
             const point = iso(node.col, node.row);
             const live = reached(node.id);
             const current = node.id === activeId;
+            const label = isFa ? node.label.fa : node.label.en;
+            const plate = compact ? (isFa ? node.short.fa : node.short.en) : label;
             return (
               <g
                 key={node.id}
                 className={`arch-node ${live ? "is-live" : ""} ${current ? "is-current" : ""}`}
                 transform={`translate(${point.x} ${point.y})`}
+                role="button"
+                tabIndex={0}
+                aria-label={`${String(index + 1).padStart(2, "0")} ${label}`}
+                aria-pressed={current}
+                onClick={() => selectNode(index)}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    selectNode(index);
+                  }
+                }}
               >
                 <g className="arch-node-body">
                   <polygon className="arch-face-top" points="0,-22 54,4 0,30 -54,4" />
                   <polygon className="arch-face-left" points="-54,4 0,30 0,46 -54,20" />
                   <polygon className="arch-face-right" points="54,4 0,30 0,46 54,20" />
                   <text className="arch-index" textAnchor="middle" y="10">
-                    {String(architecture.nodes.indexOf(node) + 1).padStart(2, "0")}
+                    {String(index + 1).padStart(2, "0")}
                   </text>
                   <text className="arch-label" textAnchor="middle" y="64">
-                    {isFa ? node.label.fa : node.label.en}
+                    {plate}
                   </text>
                 </g>
               </g>
@@ -190,6 +229,13 @@ export default function ArchitectureDiagram({ architecture, lang }: Architecture
           })}
         </svg>
       </div>
+
+      <p className="arch-selected mt-3" data-testid="arch-selected">
+        <span className="arch-step-index" dir="ltr">
+          {String(order.indexOf(activeId) + 1).padStart(2, "0")}
+        </span>
+        <span>{isFa ? activeNode.label.fa : activeNode.label.en}</span>
+      </p>
 
       <ol className="arch-steps mt-5">
         {architecture.nodes.map((node, index) => {
@@ -199,11 +245,9 @@ export default function ArchitectureDiagram({ architecture, lang }: Architecture
             <li key={node.id}>
               <button
                 type="button"
+                id={`arch-step-${architecture.slug}-${index}`}
                 className={`arch-step ${live ? "is-live" : ""} ${current ? "is-current" : ""}`}
-                onClick={() => {
-                  setPlaying(false);
-                  setStep(index);
-                }}
+                onClick={() => selectNode(index)}
               >
                 <span className="arch-step-index" dir="ltr">
                   {String(index + 1).padStart(2, "0")}

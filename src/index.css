@@ -28,6 +28,7 @@
     -webkit-text-size-adjust: 100%;
     scroll-padding-bottom: 0;
     --mobile-dock-clearance: calc(7.75rem + env(safe-area-inset-bottom));
+    --mobile-header-clearance: calc(5.75rem + env(safe-area-inset-top));
     background: var(--bg);
   }
 
@@ -36,7 +37,10 @@
   }
 
   @media (max-width: 1023px) {
-    html { scroll-padding-bottom: var(--mobile-dock-clearance); }
+    html {
+      scroll-padding-top: var(--mobile-header-clearance);
+      scroll-padding-bottom: var(--mobile-dock-clearance);
+    }
   }
 
   body {
@@ -326,11 +330,17 @@ section[id], footer[id] { scroll-margin-top: 5.75rem; }
   .project-page a,
   .project-page button,
   .arch-panel,
-  .arch-step {
+  .arch-step,
+  .arch-node,
+  #projects .reveal,
+  #projects a,
+  #projects button {
+    scroll-margin-top: var(--mobile-header-clearance);
     scroll-margin-bottom: var(--mobile-dock-clearance);
   }
 
   .project-page {
+    padding-top: calc(6.75rem + env(safe-area-inset-top));
     padding-bottom: var(--mobile-dock-clearance);
   }
 }
@@ -501,6 +511,19 @@ textarea:focus-visible {
   width: 100%;
   min-width: 280px;
   height: auto;
+  overflow: visible;
+}
+.arch-node { cursor: pointer; }
+.arch-selected {
+  display: none;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.85rem;
+  border: 1px solid rgba(226, 161, 92, 0.35);
+  background: rgba(226, 161, 92, 0.08);
+  color: #f6f0e6;
 }
 
 .arch-face-top { fill: #2a2420; stroke: rgba(226, 161, 92, 0.45); stroke-width: 1; }
@@ -569,6 +592,7 @@ textarea:focus-visible {
 @media (max-width: 639px) {
   .arch-label { display: none; }
   .arch-panel { padding: 1rem 0.85rem 1.1rem; }
+  .arch-selected { display: flex; }
 }
 
 @media (prefers-reduced-motion: reduce) {
